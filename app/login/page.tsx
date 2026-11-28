@@ -9,6 +9,7 @@ import { createClient } from "@/lib/supabase/client";
 export default function LoginPage() {
   const router = useRouter();
   const search = useSearchParams();
+  const [department, setDepartment] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [mode, setMode] = useState<"login" | "register" | "reset" | "update">(search.get("mode") === "update" ? "update" : "login");
@@ -22,6 +23,7 @@ export default function LoginPage() {
     setError("");
     setMessage("");
     try {
+      const normalizedDepartment = department.trim().toLocaleLowerCase();
       const supabase = createClient();
       if (mode === "update") {\n        const { error: updateError } = await supabase.auth.updateUser({ password });\n        if (updateError) throw updateError;\n        setMessage("Your password has been updated.");\n        router.replace("/portal");\n        router.refresh();\n        return;\n      }\n\n      if (mode === "reset") {
         const { error: resetError } = await supabase.auth.resetPasswordForEmail(email, {
@@ -42,10 +44,10 @@ export default function LoginPage() {
         if (data.session) {
           const { data: profile } = await supabase
             .from("users")
-            .select("id,status,is_active")
+            .select("id,status,is_active,department")
             .eq("supabase_uid", data.user?.id)
             .maybeSingle();
-          if (!profile || profile.status !== "approved" || !profile.is_active) {
+          if (!profile || profile.status !== "approved" || !profile.is_active || (mode !== "reset" && mode !== "update" && (profile.department ?? "").trim().toLocaleLowerCase() !== normalizedDepartment)) {
             await supabase.auth.signOut();
             setError("This email is not linked to an approved university account. Contact your institute administrator.");
             return;
@@ -65,7 +67,7 @@ export default function LoginPage() {
         .select("id,status,is_active")
         .eq("supabase_uid", data.user.id)
         .maybeSingle();
-      if (profileError || !profile || profile.status !== "approved" || !profile.is_active) {
+      if (profileError || !profile || profile.status !== "approved" || !profile.is_active || (profile.department ?? "").trim().toLocaleLowerCase() !== normalizedDepartment) {
         await supabase.auth.signOut();
         setError("Your account is not linked to an active, approved GGSIPU profile. Please contact your institute administrator.");
         return;
@@ -99,6 +101,10 @@ export default function LoginPage() {
         {error && <p className="auth-error" role="alert">{error}</p>}
         {message && <p className="auth-success" role="status">{message}</p>}
         <form onSubmit={handleSubmit} className="auth-form">
+          {(mode === "login" || mode === "register") && <>
+            <label htmlFor="department">Department name</label>
+            <input id="department" type="text" autoComplete="organization-title" required value={department} onChange={e => setDepartment(e.target.value)} placeholder="Enter your department name"/>
+          </>}
           <label htmlFor="email">University email</label>
           <input id="email" type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="name@university.ac.in"/>
           {mode !== "reset" && <>
