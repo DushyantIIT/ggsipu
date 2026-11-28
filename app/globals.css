@@ -181,3 +181,22 @@ footer{background:#0d1b30;padding:32px 0}
 .portal-footer{padding:15px 0 4px;text-align:center;color:#9aa3af;font-size:9px}
 @media(max-width:850px){.portal-columns{grid-template-columns:1fr}.stat-grid{grid-template-columns:repeat(2,1fr)}.profile-strip{grid-template-columns:repeat(2,1fr)}.profile-strip>div:nth-child(2){border-right:0}.profile-strip>div:nth-child(-n+2){border-bottom:1px solid #edf0f3}}
 @media(max-width:600px){.auth-card{padding:30px 23px}.portal-topbar{padding:0 18px}.portal-shell{width:calc(100% - 32px);padding-top:32px}.portal-welcome{align-items:flex-start;flex-direction:column}.profile-strip{grid-template-columns:1fr 1fr}.profile-strip>div{padding:13px}.profile-strip strong{font-size:10px}.portal-section{padding:17px}.management-grid{grid-template-columns:1fr}.form-pair{grid-template-columns:1fr 1fr}.notice-item{grid-template-columns:62px 1fr}}
+
+
+.home-live-content{border:1px solid #e2ded5;background:#fff;padding:22px}
+.home-live-empty{display:flex;align-items:center;gap:13px;color:#a27d4c;font-size:11px;min-height:70px}
+.home-live-empty span,.home-live-empty small{display:block}
+.home-live-empty strong{font-size:12px;color:var(--ink)}
+.home-live-empty small{font-size:10px;color:#7c8795;margin-top:5px}
+.home-news-item{padding:13px 0;border-bottom:1px solid #eef0f2}
+.home-news-item:first-child{padding-top:0}
+.home-news-item:last-child{border-bottom:0}
+.home-news-item>span{display:block;font-size:8px;letter-spacing:.1em;color:#a47e4b;margin-bottom:6px}
+.home-news-item>strong{font-size:12px;color:#263950}
+.home-news-item p{font-size:10px;line-height:1.6;color:#7c8795;margin:5px 0 0}
+.home-events{border-top:1px solid #e9edf1;padding-top:14px;margin-top:5px}
+.home-events>strong{font-size:11px;color:#263950;display:block;margin-bottom:10px}
+.home-events>div{display:grid;grid-template-columns:72px 1fr;gap:4px 10px;padding:8px 0;border-top:1px solid #f1f2f4}
+.home-events>div span{grid-row:span 2;font-size:9px;color:#a47e4b}
+.home-events>div b{font-size:10px;color:#35455b}
+.home-events>div small{font-size:9px;color:#8994a2}
