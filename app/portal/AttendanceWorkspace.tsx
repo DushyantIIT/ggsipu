@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { MapPin, Play, Square, CheckCircle2, Clock3 } from "lucide-react";
 
 type Slot={id:number;subject:string;day_of_week:string;start_time:string;end_time:string;room:string|null;programme:string;batch:string;semester:string|null;section:string|null};
-type Session={id:number;date:string;opened_at:string;closed_at?:string|null;is_open?:boolean;session_cap?:number|null;slot_id?:number;slot?:{subject?:string;day_of_week?:string;room?:string|null}|null};
+type Session={id:number;date:string;opened_at:string;closed_at?:string|null;is_open?:boolean;session_cap?:number|null;slot_id?:number;slot?:{subject?:string;day_of_week?:string;room?:string|null}|{subject?:string;day_of_week?:string;room?:string|null}[]|null};
 type Props={role:string;slots:Slot[];sessions:Session[]};
 
 function locate():Promise<GeolocationPosition>{
@@ -83,8 +83,8 @@ export function AttendanceWorkspace({role,slots,sessions}:Props){
     <div className="attendance-session-list">
       {sessions.length===0?<p className="empty-state">{isStudent?"There are no open attendance sessions for your class right now.":"No attendance sessions have been started yet."}</p>:sessions.map(session=><article className="attendance-session" key={session.id}>
         <div className="attendance-session-info">
-          <strong>{session.slot?.subject||"Class attendance"}</strong>
-          <span>{session.slot?.day_of_week||"Today"} · {session.slot?.room||"Room not set"}</span>
+          <strong>{slot?.subject||"Class attendance"}</strong>
+          <span>{slot?.day_of_week||"Today"} · {slot?.room||"Room not set"}</span>
           <small><Clock3 size={12}/> {new Date(session.opened_at).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})} · {session.date}</small>
         </div>
         {isStudent
@@ -92,7 +92,7 @@ export function AttendanceWorkspace({role,slots,sessions}:Props){
           :session.is_open
             ?<button className="attendance-close" disabled={busyId===session.id} onClick={()=>closeSession(session.id)}><Square size={14}/>{busyId===session.id?"Closing…":"Close session"}</button>
             :<span className="attendance-closed">Closed</span>}
-      </article>)}
+      </article>;})}
     </div>
     {isStudent&&<small className="attendance-note">Your location is checked against the classroom reference. If GPS is unavailable, your submission is flagged for manual review. Location checks are a verification signal, not proof of physical presence.</small>}
   </section>;
