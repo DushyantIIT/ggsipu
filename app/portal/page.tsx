@@ -29,7 +29,7 @@ export default async function PortalPage() {
     redirect("/login?reason=profile");
   }
 
-  const [announcementsResult, timetableResult, assignmentsResult, materialsResult, attendanceResult] = await Promise.all([
+  const [announcementsResult, timetableResult, assignmentsResult, materialsResult, attendanceResult, attendanceSessionsResult] = await Promise.all([
     supabase.from("announcements").select("id,title,body,target,priority,pinUntil,ts").order("ts", { ascending: false }).limit(8),
     supabase.from("timetable_slots").select("id,subject,day_of_week,start_time,end_time,room,programme,course,batch,semester,section,department,faculty_id").order("day_of_week").order("start_time").limit(30),
     supabase.from("assignments").select("id,title,description,subject,programme,batch,due_date,file_name,file_url,posted_at").eq("is_active", true).order("posted_at", { ascending: false }).limit(8),
