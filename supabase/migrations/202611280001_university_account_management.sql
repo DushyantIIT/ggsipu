@@ -36,18 +36,18 @@ create or replace function public.admin_set_user_access(p_user_id bigint,p_statu
 returns void language plpgsql security definer set search_path = ''
 as $$
 declare
-  v_admin_id bigint;
-  v_admin_is_super boolean;
-  v_target_is_super boolean;
+  v_admin_id bigint;v_admin_is_super boolean;v_target_is_super boolean;v_target_role public.role_enum;
 begin
-  if not coalesce(private.is_admin(), false) then raise exception 'Administrator access required' using errcode = '42501'; end if;
+  if not coalesce(private.is_admin(),false) then raise exception 'Administrator access required' using errcode='42501'; end if;
   if p_status not in ('pending','approved','rejected') then raise exception 'Invalid account status'; end if;
   if p_status <> 'approved' and p_is_active is true then raise exception 'Only approved accounts can be active'; end if;
-  select u.id,u.is_super_admin into v_admin_id,v_admin_is_super from public.users u where u.supabase_uid = auth.uid() and u.status = 'approved' and u.is_active;
-  select u.is_super_admin into v_target_is_super from public.users u where u.id = p_user_id;
+  select u.id,u.is_super_admin into v_admin_id,v_admin_is_super from public.users u where u.supabase_uid=auth.uid() and u.status='approved' and u.is_active;
+  select u.is_super_admin,u.role into v_target_is_super,v_target_role from public.users u where u.id=p_user_id;
   if not found then raise exception 'Account not found'; end if;
-  if v_target_is_super and not coalesce(v_admin_is_super,false) then raise exception 'Only a super administrator can change a super administrator account' using errcode = '42501'; end if;
-  if p_user_id = v_admin_id and p_is_active is not true then raise exception 'You cannot deactivate your own account'; end if;
+  if (v_target_is_super or v_target_role='admin'::public.role_enum) and not coalesce(v_admin_is_super,false) then
+    raise exception 'Only a super administrator can change an administrator account' using errcode='42501';
+  end if;
+  if p_user_id=v_admin_id and p_is_active is not true then raise exception 'You cannot deactivate your own account'; end if;
   update public.users set status=p_status,is_active=p_is_active,
     approved_by=case when p_status='approved' then v_admin_id else approved_by end,
     approved_at=case when p_status='approved' then now() else approved_at end,
