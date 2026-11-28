@@ -42,7 +42,7 @@ declare
 begin
   if not coalesce(private.is_admin(), false) then raise exception 'Administrator access required' using errcode = '42501'; end if;
   if p_status not in ('pending','approved','rejected') then raise exception 'Invalid account status'; end if;
-  if p_status = 'approved' and p_is_active is not true then raise exception 'Approved accounts must be active'; end if;
+  if p_status <> 'approved' and p_is_active is true then raise exception 'Only approved accounts can be active'; end if;
   select u.id,u.is_super_admin into v_admin_id,v_admin_is_super from public.users u where u.supabase_uid = auth.uid() and u.status = 'approved' and u.is_active;
   select u.is_super_admin into v_target_is_super from public.users u where u.id = p_user_id;
   if not found then raise exception 'Account not found'; end if;
