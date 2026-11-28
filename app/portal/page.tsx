@@ -67,6 +67,8 @@ export default async function PortalPage() {
           <div className="portal-role"><ShieldCheck size={16}/>{roleLabel}</div>
         </section>
 
+        {role === "admin" && <section className="admin-shortcut"><div><strong>University administration</strong><span>Manage news, events and the public faculty directory.</span></div><Link href="/admin">Open admin dashboard <ShieldCheck size={15}/></Link></section>}
+
         <section className="profile-strip">
           <div><span>NAME</span><strong>{profile.full_name}</strong></div>
           <div><span>ENROLMENT</span><strong>{profile.enrollment_no || "Not provided"}</strong></div>
