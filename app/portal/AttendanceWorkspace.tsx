@@ -81,18 +81,21 @@ export function AttendanceWorkspace({role,slots,sessions}:Props){
       <small>Starting a session records the faculty device location as the classroom reference. Capacity: 1,024 students.</small>
     </div>}
     <div className="attendance-session-list">
-      {sessions.length===0?<p className="empty-state">{isStudent?"There are no open attendance sessions for your class right now.":"No attendance sessions have been started yet."}</p>:sessions.map(session=><article className="attendance-session" key={session.id}>
-        <div className="attendance-session-info">
-          <strong>{slot?.subject||"Class attendance"}</strong>
-          <span>{slot?.day_of_week||"Today"} · {slot?.room||"Room not set"}</span>
-          <small><Clock3 size={12}/> {new Date(session.opened_at).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})} · {session.date}</small>
-        </div>
-        {isStudent
-          ?<button className="button button-dark" disabled={busyId===session.id} onClick={()=>markPresent(session.id)}><CheckCircle2 size={15}/>{busyId===session.id?"Submitting…":"Mark present"}</button>
-          :session.is_open
-            ?<button className="attendance-close" disabled={busyId===session.id} onClick={()=>closeSession(session.id)}><Square size={14}/>{busyId===session.id?"Closing…":"Close session"}</button>
-            :<span className="attendance-closed">Closed</span>}
-      </article>;})}
+      {sessions.length===0?<p className="empty-state">{isStudent?"There are no open attendance sessions for your class right now.":"No attendance sessions have been started yet."}</p>:sessions.map(session=>{
+        const slot=Array.isArray(session.slot)?session.slot[0]:session.slot;
+        return <article className="attendance-session" key={session.id}>
+          <div className="attendance-session-info">
+            <strong>{slot?.subject||"Class attendance"}</strong>
+            <span>{slot?.day_of_week||"Today"} · {slot?.room||"Room not set"}</span>
+            <small><Clock3 size={12}/> {new Date(session.opened_at).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})} · {session.date}</small>
+          </div>
+          {isStudent
+            ?<button className="button button-dark" disabled={busyId===session.id} onClick={()=>markPresent(session.id)}><CheckCircle2 size={15}/>{busyId===session.id?"Submitting…":"Mark present"}</button>
+            :session.is_open
+              ?<button className="attendance-close" disabled={busyId===session.id} onClick={()=>closeSession(session.id)}><Square size={14}/>{busyId===session.id?"Closing…":"Close session"}</button>
+              :<span className="attendance-closed">Closed</span>}
+        </article>;
+      })}
     </div>
     {isStudent&&<small className="attendance-note">Your location is checked against the classroom reference. If GPS is unavailable, your submission is flagged for manual review. Location checks are a verification signal, not proof of physical presence.</small>}
   </section>;
