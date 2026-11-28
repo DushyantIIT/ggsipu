@@ -51,6 +51,7 @@ function LoginForm() {
         });
         if (signUpError) throw signUpError;
         if (data.session) {
+          await supabase.rpc("claim_my_university_profile", { p_department: department.trim() });
           const { data: profile } = await supabase
             .from("users")
             .select("id,status,is_active,department,role")
@@ -71,6 +72,7 @@ function LoginForm() {
 
       const { data, error: signInError } = await supabase.auth.signInWithPassword({ email, password });
       if (signInError) throw signInError;
+      await supabase.rpc("claim_my_university_profile", { p_department: department.trim() });
       const { data: profile, error: profileError } = await supabase
         .from("users")
         .select("id,status,is_active,department,role")
