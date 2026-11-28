@@ -56,7 +56,7 @@ export default function LoginPage() {
             .select("id,status,is_active,department")
             .eq("supabase_uid", data.user?.id)
             .maybeSingle();
-          if (!profile || profile.status !== "approved" || !profile.is_active || (mode !== "reset" && mode !== "update" && (profile.department ?? "").trim().toLocaleLowerCase() !== normalizedDepartment)) {
+          if (!profile || profile.status !== "approved" || !profile.is_active || (profile.department ?? "").trim().toLocaleLowerCase() !== normalizedDepartment) {
             await supabase.auth.signOut();
             setError("This email is not linked to an approved university account. Contact your institute administrator.");
             return;
