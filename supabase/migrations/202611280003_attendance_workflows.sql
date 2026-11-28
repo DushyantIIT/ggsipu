@@ -13,13 +13,13 @@ begin
   if not coalesce(private.is_faculty_or_admin(),false) then raise exception 'Only faculty or administrators can start attendance' using errcode='42501'; end if;
   v_profile_id:=private.current_profile_id(); v_role:=private.current_role();
   if p_latitude is null or p_longitude is null or p_latitude not between -90 and 90 or p_longitude not between -180 and 180 then raise exception 'A valid faculty location is required to start attendance'; end if;
-  if p_accuracy is not null and (p_accuracy<0 or p_accuracy>10000) then raise exception 'Invalid location accuracy'; end if;
+  if p_accuracy is not null and (p_accuracy<0 or p_accuracy>500) then raise exception 'Faculty location accuracy must be 500 metres or better'; end if;
   if coalesce(p_session_cap,1024)<1 or coalesce(p_session_cap,1024)>1024 then raise exception 'Session capacity must be between 1 and 1024'; end if;
   select * into v_slot from public.timetable_slots where id=p_slot_id;
   if not found then raise exception 'Timetable slot not found'; end if;
   if v_role='faculty' and v_slot.faculty_id is distinct from v_profile_id then raise exception 'You can only start attendance for your own timetable slots' using errcode='42501'; end if;
   insert into public.attendance_sessions(slot_id,faculty_id,date,is_open,anchor_lat,anchor_lon,anchor_accuracy,anchor_source,session_cap)
-  values(p_slot_id,v_profile_id,current_date,true,p_latitude,p_longitude,p_accuracy,'teacher',coalesce(p_session_cap,1024))
+  values(p_slot_id,v_profile_id,(now() at time zone 'Asia/Kolkata')::date,true,p_latitude,p_longitude,p_accuracy,'teacher',coalesce(p_session_cap,1024))
   returning id into v_session_id;
   return v_session_id;
 exception when unique_violation then raise exception 'An attendance session already exists for this timetable slot today';
@@ -54,7 +54,7 @@ begin
   select * into v_student from public.users where id=v_student_id;
   select * into v_session from public.attendance_sessions where id=p_session_id for update;
   if not found then raise exception 'Attendance session not found'; end if;
-  if not v_session.is_open or v_session.date<>current_date then raise exception 'This attendance session is closed or expired'; end if;
+  if not v_session.is_open or v_session.date<>(now() at time zone 'Asia/Kolkata')::date then raise exception 'This attendance session is closed or expired'; end if;
   select * into v_slot from public.timetable_slots where id=v_session.slot_id;
   if not found then raise exception 'The class timetable slot no longer exists'; end if;
   if (v_slot.programme is not null and v_slot.programme is distinct from v_student.programme)
