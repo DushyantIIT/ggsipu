@@ -259,3 +259,22 @@ footer{background:#0d1b30;padding:32px 0}
 .account-actions button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:900px){.account-layout{grid-template-columns:1fr}}
 @media(max-width:560px){.account-heading{align-items:flex-start}.account-row{flex-direction:column}.account-actions{max-width:none;justify-content:flex-start}.account-form-row{grid-template-columns:1fr}}
+
+
+/* Attendance sessions */
+.attendance-start{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:end;background:#f8f9fa;border:1px solid #e8ebef;padding:16px;margin-bottom:16px}
+.attendance-start label{display:grid;gap:7px;font-size:11px;font-weight:700;color:#34445a}
+.attendance-start select{width:100%;min-width:0;border:1px solid #dfe3e8;background:#fff;padding:11px 12px;font:inherit;font-size:11px;color:#293b52}
+.attendance-start .button{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.attendance-start>small{grid-column:1/-1;font-size:9px;color:#8792a0}
+.attendance-session-list{display:grid}
+.attendance-session{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-top:1px solid #edf0f3}
+.attendance-session-info{display:grid;gap:5px;min-width:0}
+.attendance-session-info strong{font-size:12px;color:#293b52}
+.attendance-session-info span{font-size:10px;color:#758194}
+.attendance-session-info small{display:flex;align-items:center;gap:5px;font-size:9px;color:#929baa}
+.attendance-session .button{display:inline-flex;align-items:center;gap:7px;padding:10px 13px;font-size:10px;white-space:nowrap}
+.attendance-close{display:inline-flex;align-items:center;gap:6px;border:1px solid #f0d9d6;background:#fff4f2;color:#a33b2e;padding:9px 11px;font-size:10px;border-radius:6px;white-space:nowrap}
+.attendance-closed{font-size:9px;color:#8994a2;background:#f1f3f5;padding:7px 10px;border-radius:6px}
+.attendance-note{display:block;margin-top:15px;font-size:9px;line-height:1.7;color:#8994a2}
+@media(max-width:620px){.attendance-start{grid-template-columns:1fr}.attendance-start>small{grid-column:auto}.attendance-session{align-items:flex-start;flex-direction:column}.attendance-session .button,.attendance-close{width:100%;justify-content:center}}
