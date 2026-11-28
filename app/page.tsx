@@ -1,13 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
 import {
   ArrowRight, Bell, BookOpen, Building2, CalendarDays, ChevronDown,
   GraduationCap, Menu, Search, ShieldCheck, Sparkles, X
 } from "lucide-react";
 
 const quickLinks = [
-  { icon: GraduationCap, title: "Student Portal", detail: "Classes, attendance, results and more", href: "#student-login" },
+  { icon: GraduationCap, title: "Student Portal", detail: "Classes, attendance, results and more", href: "/login" },
   { icon: BookOpen, title: "Academics", detail: "Programmes, syllabus and examinations", href: "#academics" },
   { icon: CalendarDays, title: "Admissions", detail: "Explore admission information", href: "#admissions" },
   { icon: Building2, title: "University Schools", detail: "Discover schools and institutes", href: "#schools" }
@@ -17,6 +18,24 @@ export default function Home() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [portalOpen, setPortalOpen] = useState(false);
   const [studentId, setStudentId] = useState("");
+  const [news, setNews] = useState<Array<{id:number;title:string;excerpt:string|null;tag:string|null;published_date:string}>>([]);
+  const [events, setEvents] = useState<Array<{id:number;name:string;description:string|null;event_date:string;venue:string|null}>>([]);
+  const [contentLoading, setContentLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    const supabase = createClient();
+    Promise.all([
+      supabase.from("news_items").select("id,title,excerpt,tag,published_date").eq("published", true).order("published_date", {ascending:false}).limit(4),
+      supabase.from("events").select("id,name,description,event_date,venue").order("event_date", {ascending:true}).gte("event_date", new Date().toISOString().slice(0,10)).limit(3),
+    ]).then(([newsResult, eventResult]) => {
+      if (!active) return;
+      setNews(newsResult.data ?? []);
+      setEvents(eventResult.data ?? []);
+    }).catch(() => { if (active) { setNews([]); setEvents([]); } })
+      .finally(() => { if (active) setContentLoading(false); });
+    return () => { active = false; };
+  }, []);
 
   return (
     <main>
@@ -98,7 +117,12 @@ export default function Home() {
       <section className="notice-section" id="notices">
         <div className="shell notice-inner">
           <div><div className="section-kicker">STAY IN THE LOOP</div><h2>University updates,<br /><em>all in one place.</em></h2></div>
-          <div className="notice-placeholder"><Bell size={22}/><div><strong>University notices will appear here</strong><span>Official announcements and updates will be connected in the next phase.</span></div><span className="coming">COMING SOON</span></div>
+          <div className="home-live-content">
+            {contentLoading && <div className="home-live-empty"><Bell size={20}/> Loading university updates…</div>}
+            {!contentLoading && news.length === 0 && <div className="home-live-empty"><Bell size={20}/><span><strong>No published news yet</strong><small>Official university updates will appear here when published.</small></span></div>}
+            {news.map(item => <article className="home-news-item" key={item.id}><span>{item.tag || "UNIVERSITY UPDATE"} · {item.published_date}</span><strong>{item.title}</strong><p>{item.excerpt}</p></article>)}
+            {events.length > 0 && <div className="home-events"><strong>Upcoming events</strong>{events.map(event => <div key={event.id}><span>{event.event_date}</span><b>{event.name}</b><small>{event.venue || "Venue to be announced"}</small></div>)}</div>}
+          </div>
         </div>
       </section>
 
