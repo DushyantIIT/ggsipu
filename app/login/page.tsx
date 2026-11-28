@@ -64,7 +64,7 @@ export default function LoginPage() {
       if (signInError) throw signInError;
       const { data: profile, error: profileError } = await supabase
         .from("users")
-        .select("id,status,is_active")
+        .select("id,status,is_active,department")
         .eq("supabase_uid", data.user.id)
         .maybeSingle();
       if (profileError || !profile || profile.status !== "approved" || !profile.is_active || (profile.department ?? "").trim().toLocaleLowerCase() !== normalizedDepartment) {
