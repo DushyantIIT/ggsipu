@@ -53,10 +53,10 @@ function LoginForm() {
         if (data.session) {
           const { data: profile } = await supabase
             .from("users")
-            .select("id,status,is_active,department")
+            .select("id,status,is_active,department,role")
             .eq("supabase_uid", data.user?.id)
             .maybeSingle();
-          if (!profile || profile.status !== "approved" || !profile.is_active || (profile.department ?? "").trim().toLocaleLowerCase() !== normalizedDepartment) {
+          if (!profile || profile.status !== "approved" || !profile.is_active || (profile.department ?? (profile.role === "admin" ? "University Administration" : "")).trim().toLocaleLowerCase() !== normalizedDepartment) {
             await supabase.auth.signOut();
             setError("This email is not linked to an approved university account. Contact your institute administrator.");
             return;
