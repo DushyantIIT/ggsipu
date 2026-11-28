@@ -119,8 +119,8 @@ export default function Home() {
             <p className="modal-copy">A common sign-in gateway for students across GGSIPU schools and affiliated institutes.</p>
             <label htmlFor="student-id">Enrollment number / Student ID</label>
             <div className="input-wrap"><Search size={18}/><input id="student-id" value={studentId} onChange={(e) => setStudentId(e.target.value)} placeholder="Enter your student ID" /></div>
-            <button className="button button-dark full" onClick={() => alert("Student authentication will be enabled after the secure identity and database services are configured.")}>Continue <ArrowRight size={17}/></button>
-            <div className="secure-note"><ShieldCheck size={15}/> Secure university authentication will be configured before launch.</div>
+            <button className="button button-dark full" onClick={() => { window.location.href = "/login"; }}>Continue <ArrowRight size={17}/></button>
+            <div className="secure-note"><ShieldCheck size={15}/> Sign in with your university email and approved portal account.</div>
             <div className="modal-foot">Need assistance? <a href="#help" onClick={() => setPortalOpen(false)}>Visit help centre</a></div>
           </section>
         </div>
