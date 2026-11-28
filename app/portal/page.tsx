@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { BookOpen, CalendarDays, Clock3, FileText, LogOut, Megaphone, ShieldCheck, GraduationCap } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { PortalActions, DeleteMaterialButton } from "./PortalActions";
+import { AttendanceWorkspace } from "./AttendanceWorkspace";
 
 export const dynamic = "force-dynamic";
 
@@ -36,6 +37,11 @@ export default async function PortalPage() {
     profile.role === "student"
       ? supabase.from("attendance_records").select("id,status,marked_at,session_id").eq("student_id", profile.id).order("marked_at", { ascending: false }).limit(50)
       : Promise.resolve({ data: [], error: null }),
+    profile.role === "student"
+      ? supabase.from("attendance_sessions").select("id,date,opened_at,session_cap,slot:timetable_slots(subject,day_of_week,room)").eq("is_open", true).order("opened_at", { ascending: false }).limit(20)
+      : (profile.role === "faculty" || profile.role === "admin")
+        ? supabase.from("attendance_sessions").select("id,date,opened_at,closed_at,is_open,slot_id,slot:timetable_slots(subject,day_of_week,room)").order("opened_at", { ascending: false }).limit(30)
+        : Promise.resolve({ data: [], error: null }),
   ]);
 
   const materials = await Promise.all((materialsResult.data ?? []).map(async (item: any) => {
@@ -121,6 +127,7 @@ export default async function PortalPage() {
           {attendance.length === 0 ? <p className="empty-state">Attendance records will appear here after sessions are recorded.</p> : <div className="table-wrap"><table className="portal-table"><thead><tr><th>Date</th><th>Status</th></tr></thead><tbody>{attendance.slice(0,12).map((record: any)=><tr key={record.id}><td>{dateLabel(record.marked_at)}</td><td><span className={record.status === "present" ? "status-present" : "status-absent"}>{record.status}</span></td></tr>)}</tbody></table></div>}
         </section>}
 
+        <AttendanceWorkspace role={role} slots={timetableResult.data ?? []} sessions={attendanceSessionsResult.data ?? []}/>
         <PortalActions profileId={Number(profile.id)} userId={user.id} role={role} fullName={profile.full_name}/>
         <footer className="portal-footer">GGSIPU Digital Campus · Account access is governed by university-approved records.</footer>
       </div>
