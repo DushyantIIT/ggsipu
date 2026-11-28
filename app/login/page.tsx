@@ -11,7 +11,7 @@ export default function LoginPage() {
   const search = useSearchParams();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [mode, setMode] = useState<"login" | "register" | "reset">("login");
+  const [mode, setMode] = useState<"login" | "register" | "reset" | "update">(search.get("mode") === "update" ? "update" : "login");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -23,9 +23,9 @@ export default function LoginPage() {
     setMessage("");
     try {
       const supabase = createClient();
-      if (mode === "reset") {
+      if (mode === "update") {\n        const { error: updateError } = await supabase.auth.updateUser({ password });\n        if (updateError) throw updateError;\n        setMessage("Your password has been updated.");\n        router.replace("/portal");\n        router.refresh();\n        return;\n      }\n\n      if (mode === "reset") {
         const { error: resetError } = await supabase.auth.resetPasswordForEmail(email, {
-          redirectTo: `${window.location.origin}/auth/callback?next=/login`,
+          redirectTo: `${window.location.origin}/auth/callback?next=/login%3Fmode%3Dupdate`,
         });
         if (resetError) throw resetError;
         setMessage("If this email is registered, a password-reset link will be sent.");
@@ -79,7 +79,7 @@ export default function LoginPage() {
     }
   }
 
-  const heading = mode === "login" ? "Welcome back" : mode === "register" ? "Activate your account" : "Reset your password";
+  const heading = mode === "login" ? "Welcome back" : mode === "register" ? "Activate your account" : mode === "update" ? "Set a new password" : "Reset your password";
 
   return (
     <main className="auth-page">
@@ -106,7 +106,7 @@ export default function LoginPage() {
             <input id="password" type="password" minLength={8} required value={password} onChange={e => setPassword(e.target.value)} autoComplete={mode === "login" ? "current-password" : "new-password"} placeholder="At least 8 characters"/>
           </>}
           <button className="button button-dark full" disabled={busy}>
-            {busy ? "Please wait…" : mode === "login" ? "Sign in securely" : mode === "register" ? "Create portal account" : "Send reset link"}
+            {busy ? "Please wait…" : mode === "login" ? "Sign in securely" : mode === "register" ? "Create portal account" : mode === "update" ? "Update password" : "Send reset link"}
             <ArrowRight size={17}/>
           </button>
         </form>
