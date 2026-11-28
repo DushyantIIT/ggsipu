@@ -40,7 +40,7 @@ export default async function PortalPage() {
     profile.role === "student"
       ? supabase.from("attendance_sessions").select("id,date,opened_at,session_cap,slot:timetable_slots(subject,day_of_week,room)").eq("is_open", true).order("opened_at", { ascending: false }).limit(20)
       : (profile.role === "faculty" || profile.role === "admin")
-        ? supabase.from("attendance_sessions").select("id,date,opened_at,closed_at,is_open,slot_id,slot:timetable_slots(subject,day_of_week,room)").order("opened_at", { ascending: false }).limit(30)
+        ? supabase.from("attendance_sessions").select("id,date,opened_at,closed_at,is_open,slot_id,slot:timetable_slots(subject,day_of_week,room),records:attendance_records(id,review_status)").order("opened_at", { ascending: false }).limit(30)
         : Promise.resolve({ data: [], error: null }),
   ]);
 
