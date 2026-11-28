@@ -25,7 +25,16 @@ export default function LoginPage() {
     try {
       const normalizedDepartment = department.trim().toLocaleLowerCase();
       const supabase = createClient();
-      if (mode === "update") {\n        const { error: updateError } = await supabase.auth.updateUser({ password });\n        if (updateError) throw updateError;\n        setMessage("Your password has been updated.");\n        router.replace("/portal");\n        router.refresh();\n        return;\n      }\n\n      if (mode === "reset") {
+      if (mode === "update") {
+        const { error: updateError } = await supabase.auth.updateUser({ password });
+        if (updateError) throw updateError;
+        setMessage("Your password has been updated.");
+        router.replace("/portal");
+        router.refresh();
+        return;
+      }
+
+      if (mode === "reset") {
         const { error: resetError } = await supabase.auth.resetPasswordForEmail(email, {
           redirectTo: `${window.location.origin}/auth/callback?next=/login%3Fmode%3Dupdate`,
         });
@@ -72,7 +81,9 @@ export default function LoginPage() {
         setError("Your account is not linked to an active, approved GGSIPU profile. Please contact your institute administrator.");
         return;
       }
-      router.replace(search.get("next")?.startsWith("/") ? search.get("next")! : "/portal");
+      const requestedNext = search.get("next");
+      const safeNext = requestedNext?.startsWith("/") && !requestedNext.startsWith("//") ? requestedNext : "/portal";
+      router.replace(safeNext);
       router.refresh();
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Unable to complete sign in. Please try again.");
