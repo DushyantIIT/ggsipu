@@ -73,7 +73,7 @@ function LoginForm() {
       if (signInError) throw signInError;
       const { data: profile, error: profileError } = await supabase
         .from("users")
-        .select("id,status,is_active,department")
+        .select("id,status,is_active,department,role")
         .eq("supabase_uid", data.user.id)
         .maybeSingle();
       if (profileError || !profile || profile.status !== "approved" || !profile.is_active || (profile.department ?? "").trim().toLocaleLowerCase() !== normalizedDepartment) {
