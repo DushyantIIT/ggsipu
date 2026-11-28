@@ -78,7 +78,7 @@ function LoginForm() {
         .select("id,status,is_active,department,role")
         .eq("supabase_uid", data.user.id)
         .maybeSingle();
-      if (profileError || !profile || profile.status !== "approved" || !profile.is_active || (profile.department ?? "").trim().toLocaleLowerCase() !== normalizedDepartment) {
+      if (profileError || !profile || profile.status !== "approved" || !profile.is_active || (profile.department ?? (profile.role === "admin" ? "University Administration" : "")).trim().toLocaleLowerCase() !== normalizedDepartment) {
         await supabase.auth.signOut();
         setError("Your account is not linked to an active, approved GGSIPU profile. Please contact your institute administrator.");
         return;
