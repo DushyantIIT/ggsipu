@@ -18,7 +18,8 @@ export function AdminManager({news,events,faculty}:Props) {
 
   async function submit(event:FormEvent<HTMLFormElement>, table:"news_items"|"events"|"faculty_directory") {
     event.preventDefault(); setBusy(true); setMessage(""); setError("");
-    const form=new FormData(event.currentTarget);
+    const formElement=event.currentTarget;
+    const form=new FormData(formElement);
     const text=(key:string)=>String(form.get(key)||"").trim();
     let payload:Record<string,unknown>;
     if(table==="news_items") payload={title:text("title"),excerpt:text("excerpt")||null,tag:text("tag")||"UNIVERSITY UPDATE",body:text("excerpt")||null,published:form.get("published")==="on",published_date:text("date")||new Date().toISOString().slice(0,10)};
@@ -28,7 +29,7 @@ export function AdminManager({news,events,faculty}:Props) {
       const supabase=createClient();
       const {error:insertError}=await supabase.from(table).insert(payload);
       if(insertError) throw insertError;
-      (event.currentTarget as HTMLFormElement).reset();
+      formElement.reset();
       setMessage("Saved successfully."); router.refresh();
     } catch(cause) {setError(cause instanceof Error?cause.message:"Could not save this item.");}
     finally {setBusy(false);}
