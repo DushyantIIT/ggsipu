@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { AdminManager } from "./AdminManager";
+import { UserAccessManager } from "./UserAccessManager";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -23,7 +24,7 @@ export default async function AdminPage() {
     supabase.from("news_items").select("id,title,excerpt,tag,published,published_date").order("published_date", { ascending: false }).limit(50),
     supabase.from("events").select("id,name,description,event_date,event_time,venue,category,is_featured").order("event_date", { ascending: true }).limit(50),
     supabase.from("faculty_directory").select("id,name,designation,department,specialisation,email,is_active,sort_order").order("sort_order").order("name").limit(100),
-    supabase.from("users").select("id,role,status,is_active"),
+    supabase.from("users").select("id,full_name,email,role,status,is_active,department,enrollment_no,programme,batch,semester,section,designation,created_at,supabase_uid").order("created_at", { ascending: false }).limit(500),
   ]);
 
   return <main className="admin-page">
@@ -38,6 +39,7 @@ export default async function AdminPage() {
       <div><small>Faculty profiles</small><strong>{facultyResult.data?.length ?? 0}</strong></div>
       <div><small>Portal accounts</small><strong>{usersResult.data?.length ?? 0}</strong></div>
     </div>
+    <UserAccessManager users={usersResult.data ?? []} currentProfileId={Number(profile.id)}/>
     <AdminManager news={newsResult.data ?? []} events={eventsResult.data ?? []} faculty={facultyResult.data ?? []}/>
   </main>;
 }
