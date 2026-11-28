@@ -1,12 +1,12 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, GraduationCap, ShieldCheck } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
-export default function LoginPage() {
+function LoginForm() {
   const router = useRouter();
   const search = useSearchParams();
   const [department, setDepartment] = useState("");
@@ -136,5 +136,14 @@ export default function LoginPage() {
         <div className="secure-note"><ShieldCheck size={15}/> Protected by university account approval and database access rules.</div>
       </section>
     </main>
+  );
+}
+
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<main className="auth-page"><section className="auth-card">Loading secure sign-in…</section></main>}>
+      <LoginForm />
+    </Suspense>
   );
 }
