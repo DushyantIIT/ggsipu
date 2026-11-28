@@ -16,7 +16,8 @@ export function PortalActions({ profileId, userId, role, fullName }: Props) {
 
   async function submitAnnouncement(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setMessage(""); setError("");
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     try {
       const supabase = createClient();
       const { error: insertError } = await supabase.from("announcements").insert({
@@ -25,14 +26,15 @@ export function PortalActions({ profileId, userId, role, fullName }: Props) {
         created_by: profileId,
       });
       if (insertError) throw insertError;
-      event.currentTarget.reset(); setMessage("Announcement published."); router.refresh();
+      formElement.reset(); setMessage("Announcement published."); router.refresh();
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Could not publish announcement."); }
     finally { setBusy(false); }
   }
 
   async function submitAssignment(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setMessage(""); setError("");
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     try {
       const supabase = createClient();
       const { error: insertError } = await supabase.from("assignments").insert({
@@ -42,14 +44,15 @@ export function PortalActions({ profileId, userId, role, fullName }: Props) {
         created_by: profileId, is_active: true,
       });
       if (insertError) throw insertError;
-      event.currentTarget.reset(); setMessage("Assignment published."); router.refresh();
+      formElement.reset(); setMessage("Assignment published."); router.refresh();
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Could not publish assignment."); }
     finally { setBusy(false); }
   }
 
   async function submitTimetable(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setMessage(""); setError("");
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     try {
       const supabase = createClient();
       const { error: insertError } = await supabase.from("timetable_slots").insert({
@@ -62,14 +65,15 @@ export function PortalActions({ profileId, userId, role, fullName }: Props) {
         faculty_id: role === "faculty" ? profileId : (String(form.get("faculty_id")) ? Number(form.get("faculty_id")) : null),
       });
       if (insertError) throw insertError;
-      event.currentTarget.reset(); setMessage("Timetable slot saved."); router.refresh();
+      formElement.reset(); setMessage("Timetable slot saved."); router.refresh();
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Could not save timetable slot."); }
     finally { setBusy(false); }
   }
 
   async function uploadMaterial(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setMessage(""); setError("");
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const file = form.get("file");
     if (!(file instanceof File) || file.size === 0) { setError("Choose a file to upload."); setBusy(false); return; }
     if (file.size > 25 * 1024 * 1024) { setError("File must be 25 MB or smaller."); setBusy(false); return; }
@@ -92,7 +96,7 @@ export function PortalActions({ profileId, userId, role, fullName }: Props) {
         await supabase.storage.from("study-materials").remove([path]);
         throw insertError;
       }
-      event.currentTarget.reset(); setMessage("Study material uploaded."); router.refresh();
+      formElement.reset(); setMessage("Study material uploaded."); router.refresh();
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Upload failed."); }
     finally { setBusy(false); }
   }
