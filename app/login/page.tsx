@@ -3,10 +3,10 @@
 import { FormEvent, Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowRight, GraduationCap, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, ShieldCheck, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
-function LoginForm() {
+export function LoginForm({ embedded = false, onClose }: { embedded?: boolean; onClose?: () => void }) {
   const router = useRouter();
   const search = useSearchParams();
   const [department, setDepartment] = useState("");
@@ -97,8 +97,9 @@ function LoginForm() {
   const heading = mode === "login" ? "Welcome back" : mode === "register" ? "Activate your account" : mode === "update" ? "Set a new password" : "Reset your password";
 
   return (
-    <main className="auth-page">
-      <section className="auth-card">
+    <main className={embedded ? "auth-page auth-page-embedded" : "auth-page"}>
+      <section className={embedded ? "auth-card auth-card-embedded" : "auth-card"}>
+        {embedded && <button type="button" className="auth-modal-close" onClick={onClose} aria-label="Close login"><X size={20}/></button>}
         <Link href="/" className="auth-back"><ArrowLeft size={16}/> Back to university home</Link>
         <div className="auth-seal official-auth-seal"><img src="https://img.xuanxiao.org/images/institutions/47730/logo.webp" alt="GGSIPU official university emblem" /></div>
         <div className="section-kicker">GGSIPU DIGITAL CAMPUS</div>
