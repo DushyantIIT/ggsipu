@@ -6,7 +6,7 @@ import {
   ArrowRight, Bell, BookOpen, Building2, CalendarDays,
   GraduationCap, Menu, ShieldCheck, Sparkles, X
 } from "lucide-react";
-import { LoginForm } from "./login/page";
+import { LoginForm } from "@/components/LoginForm";
 
 const quickLinks = [
   { icon: GraduationCap, title: "Student Portal", detail: "Classes, attendance, results and more", href: "/login" },
