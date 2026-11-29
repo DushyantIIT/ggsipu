@@ -154,7 +154,7 @@ export function LoginForm({ embedded = false, onClose }: { embedded?: boolean; o
               </optgroup>
             </select>
           </>}
-          <label htmlFor="email">University email</label>
+          <label htmlFor="email">{mode === "login" ? "Username" : "University email"}</label>
           <input id="email" type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="name@university.ac.in"/>
           {mode !== "reset" && <>
             <label htmlFor="password">Password</label>
