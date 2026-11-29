@@ -278,3 +278,14 @@ footer{background:#0d1b30;padding:32px 0}
 .attendance-closed{font-size:9px;color:#8994a2;background:#f1f3f5;padding:7px 10px;border-radius:6px}
 .attendance-note{display:block;margin-top:15px;font-size:9px;line-height:1.7;color:#8994a2}
 @media(max-width:620px){.attendance-start{grid-template-columns:1fr}.attendance-start>small{grid-column:auto}.attendance-session{align-items:flex-start;flex-direction:column}.attendance-session .button,.attendance-close{width:100%;justify-content:center}}
+
+
+/* Login form sizing and control consistency */
+.auth-card{min-width:0}
+.auth-form{width:100%;min-width:0;grid-template-columns:minmax(0,1fr)}
+.auth-form>*{min-width:0;max-width:100%;box-sizing:border-box}
+.auth-form input,.auth-form select{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;border:1px solid #dfe3e8;border-radius:0;padding:13px;color:var(--ink);background:#fff;font:inherit;font-size:12px;line-height:1.4;outline:none}
+.auth-form select{height:48px;appearance:none;-webkit-appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23687487' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
+.auth-form input{height:48px}
+.auth-form input:focus,.auth-form select:focus{border-color:#a47e4b;box-shadow:0 0 0 2px rgba(164,126,75,.1)}
+.auth-form .button{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
