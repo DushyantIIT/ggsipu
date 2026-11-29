@@ -520,3 +520,37 @@ html:has(.auth-page)::-webkit-scrollbar-thumb:hover {
   .auth-card { animation: none; }
   .auth-back, .auth-card .auth-form .button { transition: none; }
 }
+
+
+/* Modern site-wide scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #b99a70 #e9edf2;
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+html::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+html::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, #eef1f5, #e5e9ef);
+  border-left: 1px solid rgba(16,35,63,.06);
+}
+html::-webkit-scrollbar-thumb {
+  min-height: 42px;
+  background: linear-gradient(180deg, #d7bd98 0%, #a98455 100%);
+  border: 3px solid #e9edf2;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+html::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #e3cda9 0%, #936d40 100%);
+  border: 2px solid #e9edf2;
+  background-clip: padding-box;
+}
+html::-webkit-scrollbar-corner { background: #e9edf2; }
+body { overscroll-behavior-y: contain; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
