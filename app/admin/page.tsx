@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import { AdminManager } from "./AdminManager";
 import { UserAccessManager } from "./UserAccessManager";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 
@@ -20,12 +19,10 @@ export default async function AdminPage() {
     redirect("/portal");
   }
 
-  const [newsResult, eventsResult, facultyResult, usersResult] = await Promise.all([
-    supabase.from("news_items").select("id,title,excerpt,tag,published,published_date").order("published_date", { ascending: false }).limit(50),
-    supabase.from("events").select("id,name,description,event_date,event_time,venue,category,is_featured").order("event_date", { ascending: true }).limit(50),
-    supabase.from("faculty_directory").select("id,name,designation,department,specialisation,email,is_active,sort_order").order("sort_order").order("name").limit(100),
-    supabase.from("users").select("id,full_name,email,role,status,is_active,department,enrollment_no,programme,batch,semester,section,designation,created_at,supabase_uid").eq("department", profile.department).order("created_at", { ascending: false }).limit(500),
-  ]);
+  const { data: users, error } = await supabase.from("users")
+    .select("id,full_name,email,role,status,is_active,department,enrollment_no,programme,batch,semester,section,designation,created_at,supabase_uid")
+    .eq("department", profile.department)
+    .order("created_at", { ascending: false }).limit(500);
 
   return <main className="admin-page">
     <header className="admin-header">
@@ -34,12 +31,13 @@ export default async function AdminPage() {
       <span className="admin-secure"><ShieldCheck size={16}/> Department-scoped access</span>
     </header>
     <div className="admin-stats">
-      <div><small>News items</small><strong>{newsResult.data?.length ?? 0}</strong></div>
-      <div><small>Events</small><strong>{eventsResult.data?.length ?? 0}</strong></div>
-      <div><small>Faculty profiles</small><strong>{facultyResult.data?.length ?? 0}</strong></div>
-      <div><small>Portal accounts</small><strong>{usersResult.data?.length ?? 0}</strong></div>
+      <div><small>Department accounts</small><strong>{users?.length ?? 0}</strong></div>
+      <div><small>Pending approvals</small><strong>{users?.filter((item) => item.status === "pending").length ?? 0}</strong></div>
+      <div><small>Students</small><strong>{users?.filter((item) => item.role === "student").length ?? 0}</strong></div>
+      <div><small>Faculty</small><strong>{users?.filter((item) => item.role === "faculty").length ?? 0}</strong></div>
     </div>
-    <UserAccessManager users={usersResult.data ?? []} currentProfileId={Number(profile.id)}/>
-    <AdminManager news={newsResult.data ?? []} events={eventsResult.data ?? []} faculty={facultyResult.data ?? []}/>
+    {error ? <p className="admin-error">Department accounts could not be loaded. Check your department access.</p> :
+      <UserAccessManager users={users ?? []} currentProfileId={Number(profile.id)} forcedDepartment={profile.department}/>}
+    <footer className="portal-footer">Department administrators can manage only accounts assigned to their own department. University-wide settings are managed by UITS.</footer>
   </main>;
 }
