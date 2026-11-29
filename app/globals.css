@@ -554,3 +554,22 @@ body { overscroll-behavior-y: contain; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+
+/* Hover-to-enlarge text: grows only while the pointer is over the text */
+:where(h1,h2,h3,h4,h5,h6,p,a,button,label,li,td,th,small,strong,em,span,figcaption,blockquote,dt,dd,.section-kicker,.eyebrow,.portal-role,.notice-priority,.account-status) {
+  transition: transform 160ms ease, color 160ms ease;
+  transform-origin: left center;
+}
+:where(h1,h2,h3,h4,h5,h6,p,a,button,label,li,td,th,small,strong,em,span,figcaption,blockquote,dt,dd,.section-kicker,.eyebrow,.portal-role,.notice-priority,.account-status):hover {
+  transform: scale(1.055);
+  position: relative;
+  z-index: 1;
+}
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  :where(h1,h2,h3,h4,h5,h6,p,a,button,label,li,td,th,small,strong,em,span,figcaption,blockquote,dt,dd,.section-kicker,.eyebrow,.portal-role,.notice-priority,.account-status),
+  :where(h1,h2,h3,h4,h5,h6,p,a,button,label,li,td,th,small,strong,em,span,figcaption,blockquote,dt,dd,.section-kicker,.eyebrow,.portal-role,.notice-priority,.account-status):hover {
+    transition: none;
+    transform: none;
+  }
+}
