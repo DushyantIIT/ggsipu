@@ -289,3 +289,34 @@ footer{background:#0d1b30;padding:32px 0}
 .auth-form input{height:48px}
 .auth-form input:focus,.auth-form select:focus{border-color:#a47e4b;box-shadow:0 0 0 2px rgba(164,126,75,.1)}
 .auth-form .button{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+
+
+/* Homepage glassmorphism sign-in panel */
+.hero{isolation:isolate}
+.hero-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,430px);align-items:center;gap:clamp(34px,6vw,90px);padding-top:66px;padding-bottom:66px}
+.hero-copy-column{min-width:0}
+.hero-copy-column h1{margin-top:24px}
+.hero-copy-column .hero-actions{margin-top:30px}
+.home-login-glass{position:relative;z-index:2;width:100%;min-width:0;padding:28px;border:1px solid rgba(255,255,255,.28);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.08));box-shadow:0 24px 70px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.22);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);color:#fff}
+.glass-heading{display:flex;align-items:center;gap:13px}
+.glass-icon{width:48px;height:48px;flex:0 0 48px;border:1px solid rgba(255,255,255,.3);border-radius:14px;background:rgba(255,255,255,.13);display:grid;place-items:center;color:#e7c28e}
+.glass-heading span{display:block;color:#e8c99d;font-size:8px;font-weight:700;letter-spacing:.2em}
+.glass-heading h2{margin:5px 0 0;color:#fff;font-size:27px;letter-spacing:-.04em}
+.glass-intro{font-size:11px;line-height:1.6;color:rgba(255,255,255,.72);margin:16px 0 20px}
+.glass-login-form{display:grid;gap:9px;min-width:0}
+.glass-login-form label{font-size:10px;font-weight:700;color:rgba(255,255,255,.9);margin-top:3px}
+.glass-login-form input,.glass-login-form select{width:100%;min-width:0;max-width:100%;height:44px;box-sizing:border-box;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:0 12px;background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:11px;outline:none}
+.glass-login-form select{color-scheme:dark}
+.glass-login-form select option,.glass-login-form select optgroup{background:#142b47;color:#fff}
+.glass-login-form input::placeholder{color:rgba(255,255,255,.52)}
+.glass-login-form input:focus,.glass-login-form select:focus{border-color:#e6c18c;box-shadow:0 0 0 3px rgba(230,193,140,.13)}
+.glass-submit{height:46px;margin-top:8px;border:1px solid rgba(255,255,255,.18);border-radius:8px;background:#f0d2a5;color:#142944;font:inherit;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:transform .2s,background .2s}
+.glass-submit:hover{background:#f7dfbd;transform:translateY(-1px)}
+.glass-submit:disabled{opacity:.65;cursor:wait;transform:none}
+.glass-links{display:flex;justify-content:space-between;gap:12px;margin-top:17px}
+.glass-links a{font-size:9px;font-weight:700;color:#f0d2a5}
+.glass-links a:hover{text-decoration:underline}
+.glass-secure{display:flex;align-items:center;gap:7px;margin-top:19px;padding-top:14px;border-top:1px solid rgba(255,255,255,.16);font-size:9px;color:rgba(255,255,255,.65)}
+.glass-error{margin:0 0 12px;padding:10px 12px;border:1px solid rgba(255,170,160,.42);border-radius:8px;background:rgba(120,22,25,.28);color:#ffe0dc;font-size:10px;line-height:1.5}
+@media(max-width:850px){.hero-content{grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:26px}.home-login-glass{padding:22px}.glass-heading h2{font-size:23px}}
+@media(max-width:700px){.hero-content{grid-template-columns:1fr;gap:34px;padding-top:58px;padding-bottom:58px}.hero-copy-column h1{font-size:clamp(43px,11vw,58px)}.home-login-glass{max-width:480px;margin:0 auto;padding:24px}.hero-copy-column .hero-note{margin-top:28px}}
