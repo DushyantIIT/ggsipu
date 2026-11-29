@@ -13,10 +13,10 @@ export default async function AdminPage() {
   if (!user) redirect("/login?next=/admin");
 
   const { data: profile } = await supabase.from("users")
-    .select("id,full_name,role,status,is_active")
+    .select("id,full_name,role,status,is_active,is_super_admin,department")
     .eq("supabase_uid", user.id).maybeSingle();
 
-  if (!profile || profile.role !== "admin" || profile.status !== "approved" || !profile.is_active) {
+  if (!profile || profile.role !== "admin" || profile.is_super_admin || profile.status !== "approved" || !profile.is_active || !profile.department) {
     redirect("/portal");
   }
 
@@ -24,14 +24,14 @@ export default async function AdminPage() {
     supabase.from("news_items").select("id,title,excerpt,tag,published,published_date").order("published_date", { ascending: false }).limit(50),
     supabase.from("events").select("id,name,description,event_date,event_time,venue,category,is_featured").order("event_date", { ascending: true }).limit(50),
     supabase.from("faculty_directory").select("id,name,designation,department,specialisation,email,is_active,sort_order").order("sort_order").order("name").limit(100),
-    supabase.from("users").select("id,full_name,email,role,status,is_active,department,enrollment_no,programme,batch,semester,section,designation,created_at,supabase_uid").order("created_at", { ascending: false }).limit(500),
+    supabase.from("users").select("id,full_name,email,role,status,is_active,department,enrollment_no,programme,batch,semester,section,designation,created_at,supabase_uid").eq("department", profile.department).order("created_at", { ascending: false }).limit(500),
   ]);
 
   return <main className="admin-page">
     <header className="admin-header">
       <Link href="/portal" className="admin-back"><ArrowLeft size={16}/> Portal</Link>
-      <div><span className="section-kicker">GGSIPU DIGITAL CAMPUS</span><h1>University <em>administration</em></h1><p>Manage public university updates and directory content.</p></div>
-      <span className="admin-secure"><ShieldCheck size={16}/> Admin access</span>
+      <div><span className="section-kicker">GGSIPU · DEPARTMENT ADMINISTRATION</span><h1>Department <em>admin</em></h1><p>Manage portal accounts and academic access for {profile.department}.</p></div>
+      <span className="admin-secure"><ShieldCheck size={16}/> Department-scoped access</span>
     </header>
     <div className="admin-stats">
       <div><small>News items</small><strong>{newsResult.data?.length ?? 0}</strong></div>
