@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import {
   ArrowRight, Bell, BookOpen, Building2, CalendarDays, ChevronDown,
-  GraduationCap, Menu, Search, ShieldCheck, Sparkles, X
+  GraduationCap, Menu, ShieldCheck, Sparkles
 } from "lucide-react";
 
 const quickLinks = [
@@ -16,8 +16,6 @@ const quickLinks = [
 
 export default function Home() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [portalOpen, setPortalOpen] = useState(false);
-  const [studentId, setStudentId] = useState("");
   const [news, setNews] = useState<Array<{id:number;title:string;excerpt:string|null;tag:string|null;published_date:string}>>([]);
   const [events, setEvents] = useState<Array<{id:number;name:string;description:string|null;event_date:string;venue:string|null}>>([]);
   const [contentLoading, setContentLoading] = useState(true);
@@ -59,7 +57,7 @@ export default function Home() {
             <a href="#admissions" onClick={() => setMobileOpen(false)}>Admissions</a>
             <a href="#notices" onClick={() => setMobileOpen(false)}>Notices</a>
           </nav>
-          <button className="nav-portal" onClick={() => setPortalOpen(true)}>Student login <ArrowRight size={16} /></button>
+          <a className="nav-portal" href="/login">Student login <ArrowRight size={16} /></a>
           <button className="mobile-toggle" aria-label="Toggle navigation" onClick={() => setMobileOpen(!mobileOpen)}>
             {mobileOpen ? <X /> : <Menu />}
           </button>
@@ -73,7 +71,7 @@ export default function Home() {
           <h1>One university.<br /><em>Many possibilities.</em></h1>
           <p className="hero-copy">Your gateway to learning, campus life, academic resources and the people who make GGSIPU.</p>
           <div className="hero-actions">
-            <button className="button button-light" onClick={() => setPortalOpen(true)}>Go to student portal <ArrowRight size={17} /></button>
+            <a className="button button-light" href="/login">Go to student portal <ArrowRight size={17} /></a>
             <a className="text-link" href="#about">Explore the university <ArrowRight size={16} /></a>
           </div>
           <div className="hero-note"><ShieldCheck size={17} /> A unified digital gateway for the GGSIPU community</div>
@@ -133,22 +131,6 @@ export default function Home() {
         </div>
       </footer>
 
-      {portalOpen && (
-        <div className="modal-backdrop" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) setPortalOpen(false); }}>
-          <section className="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
-            <button className="modal-close" onClick={() => setPortalOpen(false)} aria-label="Close"><X size={20}/></button>
-            <div className="modal-seal"><GraduationCap size={27}/></div>
-            <div className="section-kicker">GGSIPU DIGITAL CAMPUS</div>
-            <h2 id="login-title">Student <em>portal</em></h2>
-            <p className="modal-copy">A common sign-in gateway for students across GGSIPU schools and affiliated institutes.</p>
-            <label htmlFor="student-id">Enrollment number / Student ID</label>
-            <div className="input-wrap"><Search size={18}/><input id="student-id" value={studentId} onChange={(e) => setStudentId(e.target.value)} placeholder="Enter your student ID" /></div>
-            <button className="button button-dark full" onClick={() => { window.location.href = "/login"; }}>Continue <ArrowRight size={17}/></button>
-            <div className="secure-note"><ShieldCheck size={15}/> Sign in with your university email and approved portal account.</div>
-            <div className="modal-foot">Need assistance? <a href="#help" onClick={() => setPortalOpen(false)}>Visit help centre</a></div>
-          </section>
-        </div>
-      )}
     </main>
   );
 }
