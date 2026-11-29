@@ -100,7 +100,7 @@ function LoginForm() {
     <main className="auth-page">
       <section className="auth-card">
         <Link href="/" className="auth-back"><ArrowLeft size={16}/> Back to university home</Link>
-        <div className="auth-seal"><GraduationCap size={28}/></div>
+        <div className="auth-seal official-auth-seal"><img src="https://img.xuanxiao.org/images/institutions/47730/logo.webp" alt="GGSIPU official university emblem" /></div>
         <div className="section-kicker">GGSIPU DIGITAL CAMPUS</div>
         <h1>{heading}</h1>
         <p className="auth-copy">
