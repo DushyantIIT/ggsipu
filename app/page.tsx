@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import {
   ArrowRight, Bell, BookOpen, Building2, CalendarDays, ChevronDown,
-  GraduationCap, Menu, ShieldCheck, Sparkles
+  GraduationCap, Menu, ShieldCheck, Sparkles, X
 } from "lucide-react";
 
 const quickLinks = [
