@@ -20,7 +20,7 @@ export default async function PortalPage() {
 
   const { data: profile, error: profileError } = await supabase
     .from("users")
-    .select("id,full_name,email,role,enrollment_no,department,programme,batch,semester,section,designation,status,is_active")
+    .select("id,full_name,email,role,enrollment_no,department,programme,batch,semester,section,designation,status,is_active,is_super_admin")
     .eq("supabase_uid", user.id)
     .maybeSingle();
 
