@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import {
-  ArrowRight, Bell, BookOpen, Building2, CalendarDays, ChevronDown,
+  ArrowRight, Bell, BookOpen, Building2, CalendarDays,
   GraduationCap, Menu, ShieldCheck, Sparkles, X
 } from "lucide-react";
+import { LoginForm } from "./login/page";
 
 const quickLinks = [
   { icon: GraduationCap, title: "Student Portal", detail: "Classes, attendance, results and more", href: "/login" },
@@ -15,7 +16,7 @@ const quickLinks = [
 ];
 
 export default function Home() {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);\n  const [loginOpen, setLoginOpen] = useState(false);
   const [news, setNews] = useState<Array<{id:number;title:string;excerpt:string|null;tag:string|null;published_date:string}>>([]);
   const [events, setEvents] = useState<Array<{id:number;name:string;description:string|null;event_date:string;venue:string|null}>>([]);
   const [contentLoading, setContentLoading] = useState(true);
@@ -57,7 +58,7 @@ export default function Home() {
             <a href="#admissions" onClick={() => setMobileOpen(false)}>Admissions</a>
             <a href="#notices" onClick={() => setMobileOpen(false)}>Notices</a>
           </nav>
-          <a className="nav-portal" href="/login">Student login <ArrowRight size={16} /></a>
+          <button className="nav-portal" type="button" onClick={() => setLoginOpen(true)}>Student login <ArrowRight size={16} /></button>
           <button className="mobile-toggle" aria-label="Toggle navigation" onClick={() => setMobileOpen(!mobileOpen)}>
             {mobileOpen ? <X /> : <Menu />}
           </button>
@@ -71,7 +72,7 @@ export default function Home() {
           <h1>One university.<br /><em>Many possibilities.</em></h1>
           <p className="hero-copy">Your gateway to learning, campus life, academic resources and the people who make GGSIPU.</p>
           <div className="hero-actions">
-            <a className="button button-light" href="/login">Go to student portal <ArrowRight size={17} /></a>
+            <button className="button button-light" type="button" onClick={() => setLoginOpen(true)}>Go to student portal <ArrowRight size={17} /></button>
             <a className="text-link" href="#about">Explore the university <ArrowRight size={16} /></a>
           </div>
           <div className="hero-note"><ShieldCheck size={17} /> A unified digital gateway for the GGSIPU community</div>
@@ -84,7 +85,7 @@ export default function Home() {
           <div className="section-kicker">YOUR UNIVERSITY, WITHIN REACH</div>
           <div className="quick-grid">
             {quickLinks.map(({ icon: Icon, title, detail, href }) => (
-              <a className="quick-card" href={href} key={title}>
+              <a className="quick-card" href={title === "Student Portal" ? undefined : href} key={title} onClick={title === "Student Portal" ? (event) => { event.preventDefault(); setLoginOpen(true); } : undefined}>
                 <div className="quick-icon"><Icon size={21} /></div>
                 <div className="quick-text"><strong>{title}</strong><span>{detail}</span></div>
                 <ArrowRight className="quick-arrow" size={18} />
