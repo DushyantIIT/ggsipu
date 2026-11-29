@@ -73,7 +73,7 @@ export default async function PortalPage() {
           <div className="portal-role"><ShieldCheck size={16}/>{roleLabel}</div>
         </section>
 
-        {role === "admin" && <section className="admin-shortcut"><div><strong>University administration</strong><span>Manage news, events and the public faculty directory.</span></div><Link href="/admin">Open admin dashboard <ShieldCheck size={15}/></Link></section>}
+        {role === "admin" && <section className="admin-shortcut"><div><strong>{profile.is_super_admin ? "UITS Super Admin" : "Department administration"}</strong><span>{profile.is_super_admin ? "University-wide accounts, department administrators and platform controls." : `Manage accounts for ${profile.department || "your department"}.`}</span></div><Link href={profile.is_super_admin ? "/super-admin" : "/admin"}>Open {profile.is_super_admin ? "UITS dashboard" : "department dashboard"} <ShieldCheck size={15}/></Link></section>}
 
         <section className="profile-strip">
           <div><span>NAME</span><strong>{profile.full_name}</strong></div>
