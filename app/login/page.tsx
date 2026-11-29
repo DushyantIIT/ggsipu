@@ -115,8 +115,43 @@ function LoginForm() {
         {message && <p className="auth-success" role="status">{message}</p>}
         <form onSubmit={handleSubmit} className="auth-form">
           {(mode === "login" || mode === "register") && <>
-            <label htmlFor="department">Department name</label>
-            <input id="department" type="text" autoComplete="organization-title" required value={department} onChange={e => setDepartment(e.target.value)} placeholder="Enter your department name"/>
+            <label htmlFor="department">School / Centre / Department</label>
+            <select id="department" autoComplete="organization" required value={department} onChange={e => setDepartment(e.target.value)}>
+              <option value="" disabled>Select your school or centre</option>
+              <optgroup label="University Schools">
+                <option value="University School of Information, Communication & Technology">University School of Information, Communication & Technology (USICT)</option>
+                <option value="University School of Chemical Technology">University School of Chemical Technology (USCT)</option>
+                <option value="University School of Biotechnology">University School of Biotechnology (USBT)</option>
+                <option value="University School of Management Studies">University School of Management Studies (USMS)</option>
+                <option value="University School of Environment Management">University School of Environment Management (USEM)</option>
+                <option value="University School of Basic & Applied Sciences">University School of Basic & Applied Sciences (USBAS)</option>
+                <option value="University School of Humanities & Social Sciences">University School of Humanities & Social Sciences (USHSS)</option>
+                <option value="University School of Law and Legal Studies">University School of Law and Legal Studies (USLLS)</option>
+                <option value="University School of Education">University School of Education (USE)</option>
+                <option value="University School of Medicine and Allied Health Sciences">University School of Medicine and Allied Health Sciences (USMAHS)</option>
+                <option value="University School of Liberal Arts">University School of Liberal Arts (USLA)</option>
+                <option value="University School Ayush">University School Ayush</option>
+                <option value="University School of Fire and Industrial Safety">University School of Fire and Industrial Safety (USFIS)</option>
+                <option value="University School of Film Making">University School of Film Making</option>
+                <option value="University East Campus (Surajmal Vihar, Delhi)">University East Campus (Surajmal Vihar, Delhi)</option>
+                <option value="University School of Automation & Robotics">University School of Automation & Robotics (USAR)</option>
+                <option value="University School of Design & Innovation">University School of Design & Innovation (USDI)</option>
+                <option value="University School of Mass Communication">University School of Mass Communication (USMC)</option>
+                <option value="University School of Architecture & Planning">University School of Architecture & Planning (USAP)</option>
+              </optgroup>
+              <optgroup label="University Centres">
+                <option value="University Centre for Disaster Management Studies">University Centre for Disaster Management Studies</option>
+                <option value="Centre of Excellence in Pharmaceutical Sciences">Centre of Excellence in Pharmaceutical Sciences (CEPS)</option>
+                <option value="Centre for Human Values & Ethics">Centre for Human Values & Ethics</option>
+                <option value="In-Situ Centre for Indian Knowledge System and Technology Innovation">In-Situ Centre for Indian Knowledge System and Technology Innovation</option>
+                <option value="Centre of Online & Distance Education">Centre of Online & Distance Education</option>
+                <option value="Legal Aid Center">Legal Aid Center</option>
+                <option value="Indraprastha Centre for Skill Development">Indraprastha Centre for Skill Development (ICSD)</option>
+              </optgroup>
+              <optgroup label="University Administration">
+                <option value="University Administration">University Administration</option>
+              </optgroup>
+            </select>
           </>}
           <label htmlFor="email">University email</label>
           <input id="email" type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="name@university.ac.in"/>
