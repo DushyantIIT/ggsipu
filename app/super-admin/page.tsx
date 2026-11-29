@@ -52,7 +52,7 @@ export default async function SuperAdminPage() {
         <div><small>Department admins</small><strong>{admins}</strong></div>
       </div>
     </section>
-    <UserAccessManager users={users as any} currentProfileId={Number(profile.id)}/>
+    <UserAccessManager users={users as any} currentProfileId={Number(profile.id)} allowAdminCreation/>
     <AdminManager news={newsResult.data ?? []} events={eventsResult.data ?? []} faculty={facultyResult.data ?? []}/>
     <footer className="portal-footer">UITS Super Admin · All changes are subject to university account permissions and database access policies.</footer>
   </main>;
