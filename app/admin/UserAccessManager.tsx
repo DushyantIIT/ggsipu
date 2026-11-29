@@ -11,9 +11,9 @@ type UserProfile = {
   semester:string|null; section:string|null; designation:string|null; created_at:string;
   supabase_uid:string|null;
 };
-type Props={users:UserProfile[];currentProfileId:number};
+type Props={users:UserProfile[];currentProfileId:number;forcedDepartment?:string};
 
-export function UserAccessManager({users,currentProfileId}:Props) {
+export function UserAccessManager({users,currentProfileId,forcedDepartment}:Props) {
   const router=useRouter();
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState("");
@@ -57,7 +57,7 @@ export function UserAccessManager({users,currentProfileId}:Props) {
         <form className="admin-form" onSubmit={createProfile}>
           <label>Full name<input name="full_name" required maxLength={160}/></label>
           <label>University email<input name="email" type="email" required maxLength={254}/></label>
-          <div className="admin-form-row"><label>Account type<select name="role" defaultValue="student"><option value="student">Student</option><option value="faculty">Faculty</option><option value="cr">Class representative</option></select></label><label>Department / school<input name="department" required placeholder="School / institute name"/></label></div>
+          <div className="admin-form-row"><label>Account type<select name="role" defaultValue="student"><option value="student">Student</option><option value="faculty">Faculty</option><option value="cr">Class representative</option></select></label>{forcedDepartment ? <input type="hidden" name="department" value={forcedDepartment}/> : <label>Department / school<input name="department" required placeholder="School / institute name"/></label>}</div>
           <div className="admin-form-row"><label>Programme<input name="programme" placeholder="BA, MA, B.Tech…"/></label><label>Batch / year<input name="batch" placeholder="2026–2030"/></label></div>
           <div className="admin-form-row"><label>Semester<input name="semester" placeholder="1–8"/></label><label>Section<input name="section" placeholder="A, B or —"/></label></div>
           <div className="admin-form-row"><label>Enrolment number<input name="enrollment_no"/></label><label>Designation (faculty)<input name="designation" placeholder="Assistant Professor"/></label></div>
