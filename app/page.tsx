@@ -16,7 +16,8 @@ const quickLinks = [
 ];
 
 export default function Home() {
-  const [mobileOpen, setMobileOpen] = useState(false);\n  const [loginOpen, setLoginOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
   const [news, setNews] = useState<Array<{id:number;title:string;excerpt:string|null;tag:string|null;published_date:string}>>([]);
   const [events, setEvents] = useState<Array<{id:number;name:string;description:string|null;event_date:string;venue:string|null}>>([]);
   const [contentLoading, setContentLoading] = useState(true);
