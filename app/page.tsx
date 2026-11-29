@@ -6,10 +6,9 @@ import {
   ArrowRight, Bell, BookOpen, Building2, CalendarDays,
   GraduationCap, Menu, ShieldCheck, Sparkles, X
 } from "lucide-react";
-import { LoginForm } from "@/components/LoginForm";
 
 const quickLinks = [
-  { icon: GraduationCap, title: "Student Portal", detail: "Classes, attendance, results and more", href: "/login" },
+  { icon: GraduationCap, title: "Student Portal", detail: "Classes, attendance, results and more", href: "/login/student" },
   { icon: BookOpen, title: "Academics", detail: "Programmes, syllabus and examinations", href: "#academics" },
   { icon: CalendarDays, title: "Admissions", detail: "Explore admission information", href: "#admissions" },
   { icon: Building2, title: "University Schools", detail: "Discover schools and institutes", href: "#schools" }
@@ -17,7 +16,6 @@ const quickLinks = [
 
 export default function Home() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [loginOpen, setLoginOpen] = useState(false);
   const [news, setNews] = useState<Array<{id:number;title:string;excerpt:string|null;tag:string|null;published_date:string}>>([]);
   const [events, setEvents] = useState<Array<{id:number;name:string;description:string|null;event_date:string;venue:string|null}>>([]);
   const [contentLoading, setContentLoading] = useState(true);
@@ -59,7 +57,7 @@ export default function Home() {
             <a href="#admissions" onClick={() => setMobileOpen(false)}>Admissions</a>
             <a href="#notices" onClick={() => setMobileOpen(false)}>Notices</a>
           </nav>
-          <button className="nav-portal" type="button" onClick={() => setLoginOpen(true)}>Student login <ArrowRight size={16} /></button>
+          <a className="nav-portal" href="/login">Portal login <ArrowRight size={16} /></a>
           <button className="mobile-toggle" aria-label="Toggle navigation" onClick={() => setMobileOpen(!mobileOpen)}>
             {mobileOpen ? <X /> : <Menu />}
           </button>
@@ -73,7 +71,7 @@ export default function Home() {
           <h1>One university.<br /><em>Many possibilities.</em></h1>
           <p className="hero-copy">Your gateway to learning, campus life, academic resources and the people who make GGSIPU.</p>
           <div className="hero-actions">
-            <button className="button button-light" type="button" onClick={() => setLoginOpen(true)}>Go to student portal <ArrowRight size={17} /></button>
+            <a className="button button-light" href="/login">Choose your portal <ArrowRight size={17} /></a>
             <a className="text-link" href="#about">Explore the university <ArrowRight size={16} /></a>
           </div>
           <div className="hero-note"><ShieldCheck size={17} /> A unified digital gateway for the GGSIPU community</div>
@@ -86,7 +84,7 @@ export default function Home() {
           <div className="section-kicker">YOUR UNIVERSITY, WITHIN REACH</div>
           <div className="quick-grid">
             {quickLinks.map(({ icon: Icon, title, detail, href }) => (
-              <a className="quick-card" href={title === "Student Portal" ? undefined : href} key={title} onClick={title === "Student Portal" ? (event) => { event.preventDefault(); setLoginOpen(true); } : undefined}>
+              <a className="quick-card" href={href} key={title}>
                 <div className="quick-icon"><Icon size={21} /></div>
                 <div className="quick-text"><strong>{title}</strong><span>{detail}</span></div>
                 <ArrowRight className="quick-arrow" size={18} />
@@ -133,15 +131,7 @@ export default function Home() {
         </div>
       </footer>
 
-      {loginOpen && (
-        <div className="login-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setLoginOpen(false); }}>
-          <div className="login-modal-shell" role="dialog" aria-modal="true" aria-label="Student and staff login">
-            <Suspense fallback={<div className="login-modal-loading">Loading secure sign-in…</div>}>
-              <LoginForm embedded onClose={() => setLoginOpen(false)} />
-            </Suspense>
-          </div>
-        </div>
-      )}
+}
 
     </main>
   );
