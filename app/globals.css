@@ -573,3 +573,16 @@ body { overscroll-behavior-y: contain; }
     transform: none;
   }
 }
+
+
+/* Login opens as an accessible overlay from the homepage */
+.login-modal-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(5,14,27,.76);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);overflow-y:auto}
+.login-modal-shell{position:relative;width:min(100%,560px);max-height:calc(100vh - 40px);overflow-y:auto;border-radius:26px;box-shadow:0 32px 100px rgba(0,0,0,.45)}
+.auth-page-embedded{min-height:auto;display:block;padding:0;overflow:visible;background:transparent}
+.auth-page-embedded::before,.auth-page-embedded::after{display:none}
+.auth-card-embedded{width:100%;max-width:none;min-height:0;margin:0;padding:clamp(26px,5vw,44px);border-radius:26px;animation:auth-card-enter .35s ease both}
+.auth-card-embedded .auth-back{display:none}
+.auth-modal-close{position:absolute;right:17px;top:17px;z-index:2;width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.24);border-radius:50%;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;transition:background .2s ease,transform .2s ease}
+.auth-modal-close:hover{background:rgba(255,255,255,.2);transform:rotate(90deg)}
+.login-modal-loading{padding:50px;background:#102b49;color:#fff;text-align:center;border-radius:20px}
+@media(max-width:600px){.login-modal-backdrop{padding:10px;align-items:center}.login-modal-shell{max-height:calc(100svh - 20px);border-radius:20px}.auth-card-embedded{padding:30px 23px;border-radius:20px}}
