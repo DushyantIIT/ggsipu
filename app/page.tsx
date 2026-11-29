@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 
 const quickLinks = [
-  { icon: GraduationCap, title: "Student Portal", detail: "Classes, attendance, results and more", href: "/login" },
+  { icon: GraduationCap, title: "Student Portal", detail: "Classes, attendance, results and more", href: "#home-login" },
   { icon: BookOpen, title: "Academics", detail: "Programmes, syllabus and examinations", href: "#academics" },
   { icon: CalendarDays, title: "Admissions", detail: "Explore admission information", href: "#admissions" },
   { icon: Building2, title: "University Schools", detail: "Discover schools and institutes", href: "#schools" }
@@ -91,7 +91,7 @@ export default function Home() {
             <a href="#admissions" onClick={() => setMobileOpen(false)}>Admissions</a>
             <a href="#notices" onClick={() => setMobileOpen(false)}>Notices</a>
           </nav>
-          <a className="nav-portal" href="/login">Student login <ArrowRight size={16} /></a>
+          <a className="nav-portal" href="#home-login">Student login <ArrowRight size={16} /></a>
           <button className="mobile-toggle" aria-label="Toggle navigation" onClick={() => setMobileOpen(!mobileOpen)}>
             {mobileOpen ? <X /> : <Menu />}
           </button>
@@ -108,7 +108,7 @@ export default function Home() {
             <div className="hero-actions"><a className="text-link" href="#about">Explore the university <ArrowRight size={16} /></a></div>
             <div className="hero-note"><ShieldCheck size={17} /> A unified digital gateway for the GGSIPU community</div>
           </div>
-          <aside className="home-login-glass" aria-label="Student and staff login">
+          <aside id="home-login" className="home-login-glass" aria-label="Student and staff login">
             <div className="glass-heading"><div className="glass-icon"><GraduationCap size={23}/></div><div><span>GGSIPU DIGITAL CAMPUS</span><h2>Welcome back</h2></div></div>
             <p className="glass-intro">Sign in to access your university portal</p>
             {loginError && <div className="glass-error" role="alert">{loginError}</div>}
