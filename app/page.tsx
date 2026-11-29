@@ -133,6 +133,16 @@ export default function Home() {
         </div>
       </footer>
 
+      {loginOpen && (
+        <div className="login-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setLoginOpen(false); }}>
+          <div className="login-modal-shell" role="dialog" aria-modal="true" aria-label="Student and staff login">
+            <Suspense fallback={<div className="login-modal-loading">Loading secure sign-in…</div>}>
+              <LoginForm embedded onClose={() => setLoginOpen(false)} />
+            </Suspense>
+          </div>
+        </div>
+      )}
+
     </main>
   );
 }
