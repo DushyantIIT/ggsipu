@@ -47,7 +47,7 @@ export default function Home() {
       <header className="header">
         <div className="shell nav-wrap">
           <a className="brand" href="#" aria-label="GGSIPU home">
-            <div className="seal"><GraduationCap size={25} /></div>
+            <div className="seal official-seal"><img src="https://img.xuanxiao.org/images/institutions/47730/logo.webp" alt="GGSIPU official university emblem" /></div>
             <div><strong>GGSIPU</strong><span>Guru Gobind Singh Indraprastha University</span></div>
           </a>
           <nav className={mobileOpen ? "nav-links open" : "nav-links"}>
@@ -126,7 +126,7 @@ export default function Home() {
 
       <footer id="contact">
         <div className="shell footer-inner">
-          <a className="brand footer-brand" href="#"><div className="seal"><GraduationCap size={24}/></div><div><strong>GGSIPU</strong><span>Guru Gobind Singh Indraprastha University</span></div></a>
+          <a className="brand footer-brand" href="#"><div className="seal official-seal"><img src="https://img.xuanxiao.org/images/institutions/47730/logo.webp" alt="GGSIPU official university emblem" /></div><div><strong>GGSIPU</strong><span>Guru Gobind Singh Indraprastha University</span></div></a>
           <span className="footer-note">A unified digital gateway · Initial concept preview</span>
         </div>
       </footer>
