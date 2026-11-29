@@ -21,7 +21,7 @@ export default async function SuperAdminPage() {
   }
 
   const [usersResult, newsResult, eventsResult, facultyResult] = await Promise.all([
-    supabase.from("users").select("id,full_name,email,role,status,is_active,department,enrollment_no,programme,batch,semester,section,designation,created_at,supabase_uid").order("created_at", { ascending: false }).limit(1000),
+    supabase.from("users").select("id,full_name,email,role,status,is_active,department,enrollment_no,programme,batch,semester,section,designation,created_at,supabase_uid,is_super_admin").order("created_at", { ascending: false }).limit(1000),
     supabase.from("news_items").select("id,title,excerpt,tag,published,published_date").order("published_date", { ascending: false }).limit(50),
     supabase.from("events").select("id,name,description,event_date,event_time,venue,category,is_featured").order("event_date", { ascending: true }).limit(50),
     supabase.from("faculty_directory").select("id,name,designation,department,specialisation,email,is_active,sort_order").order("sort_order").order("name").limit(100),
