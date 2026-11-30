@@ -205,4 +205,3 @@ export function LoginForm({ embedded = false, onClose }: { embedded?: boolean; o
     </main>
   );
 }
-}
