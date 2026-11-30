@@ -8,8 +8,8 @@ export async function middleware(request: NextRequest) {
   if (!url || !key) {
     if (request.nextUrl.pathname.startsWith("/portal")) {
       const target = request.nextUrl.clone();
-      target.pathname = "/login";
-      target.searchParams.set("reason", "configuration");
+      target.pathname = "/";
+      target.searchParams.set("access", "restricted");
       return NextResponse.redirect(target);
     }
     return response;
@@ -29,8 +29,8 @@ export async function middleware(request: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser();
   if (request.nextUrl.pathname.startsWith("/portal") && !user) {
     const target = request.nextUrl.clone();
-    target.pathname = "/login";
-    target.searchParams.set("next", request.nextUrl.pathname);
+    target.pathname = "/";
+    target.searchParams.set("access", "restricted");
     const redirectResponse = NextResponse.redirect(target);
     response.cookies.getAll().forEach(cookie => redirectResponse.cookies.set(cookie));
     return redirectResponse;
