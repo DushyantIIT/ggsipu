@@ -8,6 +8,7 @@ const nav = [
   { label: "About University", href: "/about" },
   { label: "Administration", href: "/administration" },
   { label: "Academics", href: "/academics" },
+  { label: "Schools & Centres", href: "/schools-centres" },
   { label: "Admissions", href: "/admissions" },
   { label: "Examinations", href: "/examinations" },
   { label: "Research", href: "/research" },
