@@ -16,7 +16,7 @@ function dateLabel(value: string | null) {
 export default async function PortalPage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
+  if (!user) redirect("/");
 
   const { data: profile, error: profileError } = await supabase
     .from("users")
@@ -26,7 +26,7 @@ export default async function PortalPage() {
 
   if (profileError || !profile || profile.status !== "approved" || !profile.is_active) {
     await supabase.auth.signOut();
-    redirect("/login?reason=profile");
+    redirect("/");
   }
 
   const [announcementsResult, timetableResult, assignmentsResult, materialsResult, attendanceResult, attendanceSessionsResult] = await Promise.all([
