@@ -1,138 +1,162 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { useEffect, useState } from "react";
 import {
-  ArrowRight, Bell, BookOpen, Building2, CalendarDays,
-  GraduationCap, Menu, ShieldCheck, Sparkles, X
+  ArrowDownRight, ArrowRight, ArrowUpRight, BookOpen, Building2, CalendarDays,
+  ChevronDown, ExternalLink, GraduationCap, Landmark, Menu, Newspaper, Search,
+  ShieldCheck, Sparkles, X
 } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
+
+type NewsItem = { id:number; title:string; excerpt:string|null; tag:string|null; published_date:string };
+type EventItem = { id:number; name:string; description:string|null; event_date:string; venue:string|null };
+type Department = { id:number; name:string; short_name:string|null; department_type:string|null };
 
 const quickLinks = [
-  { icon: GraduationCap, title: "Student Portal", detail: "Classes, attendance, results and more", href: "/login" },
-  { icon: BookOpen, title: "Academics", detail: "Programmes, syllabus and examinations", href: "#academics" },
-  { icon: CalendarDays, title: "Admissions", detail: "Explore admission information", href: "#admissions" },
-  { icon: Building2, title: "University Schools", detail: "Discover schools and institutes", href: "#schools" }
+  { title:"Admissions", detail:"Programmes, eligibility and admission updates", icon:GraduationCap, href:"#admissions" },
+  { title:"Academics", detail:"Schools, courses and academic resources", icon:BookOpen, href:"#academics" },
+  { title:"Examinations", detail:"Examination notices and student information", icon:CalendarDays, href:"#notices" },
+  { title:"University", detail:"About GGSIPU and its campuses", icon:Landmark, href:"#about" },
 ];
 
+const schoolFallback = [
+  "University School of Information, Communication & Technology",
+  "University School of Management Studies",
+  "University School of Humanities & Social Sciences",
+  "University School of Law and Legal Studies",
+  "University School of Biotechnology",
+  "University School of Chemical Technology",
+];
+
+function dateLabel(value:string) {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
+}
+
 export default function Home() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [news, setNews] = useState<Array<{id:number;title:string;excerpt:string|null;tag:string|null;published_date:string}>>([]);
-  const [events, setEvents] = useState<Array<{id:number;name:string;description:string|null;event_date:string;venue:string|null}>>([]);
-  const [contentLoading, setContentLoading] = useState(true);
+  const [mobileOpen,setMobileOpen] = useState(false);
+  const [news,setNews] = useState<NewsItem[]>([]);
+  const [events,setEvents] = useState<EventItem[]>([]);
+  const [departments,setDepartments] = useState<Department[]>([]);
+  const [loading,setLoading] = useState(true);
 
   useEffect(() => {
     let active = true;
     const supabase = createClient();
     Promise.all([
-      supabase.from("news_items").select("id,title,excerpt,tag,published_date").eq("published", true).order("published_date", {ascending:false}).limit(4),
-      supabase.from("events").select("id,name,description,event_date,venue").order("event_date", {ascending:true}).gte("event_date", new Date().toISOString().slice(0,10)).limit(3),
-    ]).then(([newsResult, eventResult]) => {
+      supabase.from("news_items").select("id,title,excerpt,tag,published_date").eq("published",true).order("published_date",{ascending:false}).limit(4),
+      supabase.from("events").select("id,name,description,event_date,venue").order("event_date",{ascending:true}).gte("event_date",new Date().toISOString().slice(0,10)).limit(3),
+      supabase.from("departments").select("id,name,short_name,department_type").eq("is_active",true).order("name").limit(12),
+    ]).then(([n,e,d]) => {
       if (!active) return;
-      setNews(newsResult.data ?? []);
-      setEvents(eventResult.data ?? []);
-    }).catch(() => { if (active) { setNews([]); setEvents([]); } })
-      .finally(() => { if (active) setContentLoading(false); });
+      setNews(n.data ?? []);
+      setEvents(e.data ?? []);
+      setDepartments(d.data ?? []);
+    }).catch(() => {
+      if (!active) return;
+      setNews([]); setEvents([]); setDepartments([]);
+    }).finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, []);
+  },[]);
+
+  const schools = departments.length ? departments : schoolFallback.map((name,index)=>({id:index,name,short_name:null,department_type:"University School"}));
 
   return (
-    <main>
-      <div className="topline">
-        <div className="shell topline-inner">
-          <span>Guru Gobind Singh Indraprastha University</span>
-          <div><a href="#notices">Notices</a><a href="#contact">Contact</a><a href="#help">Help centre</a></div>
+    <main className="university-site">
+      <div className="univ-topline">
+        <div className="univ-container univ-topline-inner">
+          <span>GURU GOBIND SINGH INDRAPRASTHA UNIVERSITY</span>
+          <div><span>Dwarka, New Delhi</span><a href="#contact">Contact directory</a><a href="#notices">Latest notices</a></div>
         </div>
       </div>
 
-      <header className="header">
-        <div className="shell nav-wrap">
-          <a className="brand" href="#" aria-label="GGSIPU home">
-            <div className="seal official-seal"><img src="https://img.xuanxiao.org/images/institutions/47730/logo.webp" alt="GGSIPU official university emblem" /></div>
-            <div><strong>GGSIPU</strong><span>Guru Gobind Singh Indraprastha University</span></div>
+      <header className="univ-header">
+        <div className="univ-container univ-nav">
+          <a className="univ-brand" href="#" aria-label="GGSIPU homepage">
+            <span className="univ-seal"><img src="https://img.xuanxiao.org/images/institutions/47730/logo.webp" alt="GGSIPU emblem"/></span>
+            <span className="univ-brand-copy"><strong>GGSIPU</strong><small>Guru Gobind Singh Indraprastha University</small></span>
           </a>
-          <nav className={mobileOpen ? "nav-links open" : "nav-links"}>
-            <a href="#about" onClick={() => setMobileOpen(false)}>About</a>
-            <a href="#academics" onClick={() => setMobileOpen(false)}>Academics</a>
-            <a href="#schools" onClick={() => setMobileOpen(false)}>Schools &amp; Institutes</a>
-            <a href="#admissions" onClick={() => setMobileOpen(false)}>Admissions</a>
-            <a href="#notices" onClick={() => setMobileOpen(false)}>Notices</a>
+          <nav className={mobileOpen ? "univ-nav-links is-open" : "univ-nav-links"} aria-label="Main navigation">
+            <a href="#about" onClick={()=>setMobileOpen(false)}>About</a>
+            <a href="#academics" onClick={()=>setMobileOpen(false)}>Academics</a>
+            <a href="#schools" onClick={()=>setMobileOpen(false)}>Schools &amp; Centres</a>
+            <a href="#admissions" onClick={()=>setMobileOpen(false)}>Admissions</a>
+            <a href="#notices" onClick={()=>setMobileOpen(false)}>Notices</a>
           </nav>
-          <a className="nav-portal" href="/login">Portal login <ArrowRight size={16} /></a>
-          <button className="mobile-toggle" aria-label="Toggle navigation" onClick={() => setMobileOpen(!mobileOpen)}>
-            {mobileOpen ? <X /> : <Menu />}
-          </button>
+          <a className="univ-header-cta" href="#notices">University updates <ArrowUpRight size={15}/></a>
+          <button className="univ-mobile-toggle" onClick={()=>setMobileOpen(!mobileOpen)} aria-label={mobileOpen ? "Close navigation" : "Open navigation"}>{mobileOpen ? <X/> : <Menu/>}</button>
         </div>
       </header>
 
-      <section className="hero">
-        <div className="hero-grid" />
-        <div className="shell hero-content">
-          <div className="eyebrow"><span className="pulse" /> A connected university experience</div>
-          <h1>One university.<br /><em>Many possibilities.</em></h1>
-          <p className="hero-copy">Your gateway to learning, campus life, academic resources and the people who make GGSIPU.</p>
-          <div className="hero-actions">
-            <a className="button button-light" href="/login">Choose your portal <ArrowRight size={17} /></a>
-            <a className="text-link" href="#about">Explore the university <ArrowRight size={16} /></a>
+      <section className="univ-hero">
+        <div className="univ-hero-orb univ-hero-orb-one"/><div className="univ-hero-orb univ-hero-orb-two"/>
+        <div className="univ-container univ-hero-grid">
+          <div className="univ-hero-copy">
+            <div className="univ-eyebrow"><span/> A PUBLIC UNIVERSITY FOR A CHANGING WORLD</div>
+            <h1>Knowledge.<br/><em>Innovation.</em><br/>Impact.</h1>
+            <p>Discover a university where learning meets opportunity. Explore academic programmes, research, campus life and the people shaping tomorrow.</p>
+            <div className="univ-hero-actions"><a className="univ-button-primary" href="#academics">Explore the university <ArrowRight size={17}/></a><a className="univ-button-quiet" href="#about">Discover GGSIPU <ArrowDownRight size={17}/></a></div>
+            <div className="univ-hero-caption"><ShieldCheck size={16}/> An inclusive academic community in the National Capital Region</div>
           </div>
-          <div className="hero-note"><ShieldCheck size={17} /> A unified digital gateway for the GGSIPU community</div>
+          <div className="univ-hero-art" aria-label="University campus feature">
+            <div className="univ-art-frame"><div className="univ-art-sun"/><div className="univ-art-building"><div className="univ-building-roof"/><div className="univ-building-top"><i/><i/><i/><i/><i/></div><div className="univ-building-base"><i/><i/><i/><i/><i/><i/></div><div className="univ-building-steps"/></div><div className="univ-art-ground"/></div>
+            <div className="univ-art-label"><span>01 /  UNIVERSITY</span><strong>Ideas that move society forward.</strong></div>
+            <div className="univ-art-stamp">GGSIPU<br/><small>EST. 1998</small></div>
+          </div>
         </div>
-        <div className="hero-side-label">DELHI · INDIA</div>
+        <div className="univ-hero-bottom"><span>DELHI · INDIA</span><span>LEARN MORE <ArrowDownRight size={13}/></span></div>
       </section>
 
-      <section className="quick-section">
-        <div className="shell">
-          <div className="section-kicker">YOUR UNIVERSITY, WITHIN REACH</div>
-          <div className="quick-grid">
-            {quickLinks.map(({ icon: Icon, title, detail, href }) => (
-              <a className="quick-card" href={href} key={title}>
-                <div className="quick-icon"><Icon size={21} /></div>
-                <div className="quick-text"><strong>{title}</strong><span>{detail}</span></div>
-                <ArrowRight className="quick-arrow" size={18} />
-              </a>
-            ))}
-          </div>
+      <section className="univ-quick-section">
+        <div className="univ-container">
+          <div className="univ-section-intro"><span className="univ-kicker">EXPLORE GGSIPU</span><h2>Everything you need to<br/><em>find your way forward.</em></h2></div>
+          <div className="univ-quick-grid">{quickLinks.map(({title,detail,icon:Icon,href},index)=><a className="univ-quick-card" href={href} key={title}><span className="univ-quick-number">0{index+1}</span><span className="univ-quick-icon"><Icon size={22}/></span><strong>{title}</strong><small>{detail}</small><ArrowUpRight className="univ-quick-arrow" size={18}/></a>)}</div>
         </div>
       </section>
 
-      <section className="feature-section" id="about">
-        <div className="shell feature-grid">
-          <div>
-            <div className="section-kicker">THE GGSIPU COMMUNITY</div>
-            <h2>A digital campus<br /><em>that brings us together.</em></h2>
-          </div>
-          <div className="feature-copy">
-            <p>A single starting point for students across university schools and affiliated institutes. Find the information you need, reach your academic services and stay connected with university updates.</p>
-            <a className="dark-link" href="#schools">Discover the university <ArrowRight size={16} /></a>
-          </div>
-        </div>
-        <div className="shell feature-cards">
-          <article className="feature-card navy" id="academics"><span>01 / LEARNING</span><BookOpen size={26}/><h3>Academic life</h3><p>Programmes, academic calendars, examination information and learning resources.</p></article>
-          <article className="feature-card sand" id="schools"><span>02 / COMMUNITY</span><Building2 size={26}/><h3>Schools &amp; institutes</h3><p>A university-wide directory connecting the GGSIPU academic community.</p></article>
-          <article className="feature-card coral" id="admissions"><span>03 / OPPORTUNITY</span><Sparkles size={26}/><h3>Admissions</h3><p>Explore pathways, admission updates and important student information.</p></article>
+      <section className="univ-about-section" id="about">
+        <div className="univ-container univ-about-grid">
+          <div className="univ-about-heading"><span className="univ-kicker">ABOUT THE UNIVERSITY</span><h2>A place to question,<br/><em>create and lead.</em></h2><div className="univ-about-mark">IPU</div></div>
+          <div className="univ-about-copy"><p className="univ-lead">Guru Gobind Singh Indraprastha University brings together diverse disciplines, ambitious ideas and a community committed to learning.</p><p>From classrooms and laboratories to research, professional practice and public engagement, the university creates spaces where knowledge can make a meaningful difference.</p><a className="univ-text-link" href="#schools">Explore our academic community <ArrowRight size={16}/></a></div>
         </div>
       </section>
 
-      <section className="notice-section" id="notices">
-        <div className="shell notice-inner">
-          <div><div className="section-kicker">STAY IN THE LOOP</div><h2>University updates,<br /><em>all in one place.</em></h2></div>
-          <div className="home-live-content">
-            {contentLoading && <div className="home-live-empty"><Bell size={20}/> Loading university updates…</div>}
-            {!contentLoading && news.length === 0 && <div className="home-live-empty"><Bell size={20}/><span><strong>No published news yet</strong><small>Official university updates will appear here when published.</small></span></div>}
-            {news.map(item => <article className="home-news-item" key={item.id}><span>{item.tag || "UNIVERSITY UPDATE"} · {item.published_date}</span><strong>{item.title}</strong><p>{item.excerpt}</p></article>)}
-            {events.length > 0 && <div className="home-events"><strong>Upcoming events</strong>{events.map(event => <div key={event.id}><span>{event.event_date}</span><b>{event.name}</b><small>{event.venue || "Venue to be announced"}</small></div>)}</div>}
+      <section className="univ-academic-section" id="academics">
+        <div className="univ-container">
+          <div className="univ-section-head"><div><span className="univ-kicker">LEARNING &amp; DISCOVERY</span><h2>Academic life at <em>IPU.</em></h2></div><p>Explore the academic pathways, disciplines and opportunities that make up the university.</p></div>
+          <div className="univ-academic-grid">
+            <article className="univ-academic-card univ-academic-dark"><span>01 / PROGRAMMES</span><BookOpen size={25}/><h3>Study across disciplines</h3><p>Discover undergraduate, postgraduate and doctoral learning opportunities across a broad range of fields.</p><a href="#schools">Explore schools <ArrowUpRight size={16}/></a></article>
+            <article className="univ-academic-card univ-academic-sand" id="admissions"><span>02 / ADMISSIONS</span><GraduationCap size={25}/><h3>Begin your journey</h3><p>Find admission-related information, programme pathways and important university announcements.</p><a href="#notices">View university updates <ArrowUpRight size={16}/></a></article>
+            <article className="univ-academic-card univ-academic-blue"><span>03 / RESEARCH</span><Sparkles size={25}/><h3>Ideas into impact</h3><p>Engage with research, innovation and interdisciplinary work addressing real-world challenges.</p><a href="#contact">Connect with GGSIPU <ArrowUpRight size={16}/></a></article>
           </div>
         </div>
       </section>
 
-      <footer id="contact">
-        <div className="shell footer-inner">
-          <a className="brand footer-brand" href="#"><div className="seal official-seal"><img src="https://img.xuanxiao.org/images/institutions/47730/logo.webp" alt="GGSIPU official university emblem" /></div><div><strong>GGSIPU</strong><span>Guru Gobind Singh Indraprastha University</span></div></a>
-          <span className="footer-note">A unified digital gateway · Initial concept preview</span>
+      <section className="univ-schools-section" id="schools">
+        <div className="univ-container">
+          <div className="univ-section-head"><div><span className="univ-kicker">OUR ACADEMIC COMMUNITY</span><h2>Schools &amp; <em>centres.</em></h2></div><p>A university-wide academic network spanning technology, sciences, humanities, law, management and more.</p></div>
+          <div className="univ-school-list">{schools.slice(0,8).map((school,index)=><div className="univ-school-row" key={school.id}><span>0{index+1}</span><strong>{school.name}</strong><small>{school.short_name || school.department_type || "Academic unit"}</small><ArrowUpRight size={17}/></div>)}</div>
+          <p className="univ-data-note">{departments.length ? "Showing active academic units from the university directory." : "University directory preview. Academic unit information will appear here as it is published."}</p>
         </div>
-      </footer>
+      </section>
 
-}
+      <section className="univ-news-section" id="notices">
+        <div className="univ-container univ-news-layout">
+          <div className="univ-news-heading"><span className="univ-kicker">WHAT'S HAPPENING</span><h2>News, notices<br/>&amp; <em>university life.</em></h2><p>Stay connected with the latest announcements and upcoming events from across GGSIPU.</p><a className="univ-text-link" href="#contact">University contact information <ArrowRight size={16}/></a></div>
+          <div className="univ-news-content">
+            <div className="univ-news-block"><div className="univ-block-title"><h3><Newspaper size={18}/> Latest updates</h3><span>NEWS &amp; NOTICES</span></div>
+              {loading ? <p className="univ-empty">Loading university updates…</p> : news.length ? news.map(item=><article className="univ-news-item" key={item.id}><span>{item.tag || "UNIVERSITY UPDATE"} · {dateLabel(item.published_date)}</span><strong>{item.title}</strong>{item.excerpt && <p>{item.excerpt}</p>}</article>) : <p className="univ-empty">University announcements will appear here when they are published.</p>}
+            </div>
+            <div className="univ-events-block"><div className="univ-block-title"><h3><CalendarDays size={18}/> Upcoming events</h3><span>ON CAMPUS</span></div>
+              {loading ? <p className="univ-empty">Loading events…</p> : events.length ? events.map(event=><article className="univ-event-item" key={event.id}><time>{dateLabel(event.event_date)}</time><div><strong>{event.name}</strong><small>{event.venue || "Venue to be announced"}</small>{event.description && <p>{event.description}</p>}</div><ArrowUpRight size={16}/></article>) : <p className="univ-empty">Upcoming university events will be listed here.</p>}
+            </div>
+          </div>
+        </div>
+      </section>
 
+      <section className="univ-contact-band" id="contact"><div className="univ-container univ-contact-inner"><div><span className="univ-kicker">STAY CONNECTED</span><h2>Be part of the <em>GGSIPU community.</em></h2><p>For university information, academic enquiries and general assistance, connect with the university.</p></div><a href="https://www.ipu.ac.in/" target="_blank" rel="noreferrer" className="univ-button-primary">Official university website <ExternalLink size={16}/></a></div></section>
+
+      <footer className="univ-footer"><div className="univ-container"><div className="univ-footer-main"><a className="univ-brand univ-footer-brand" href="#"><span className="univ-seal"><img src="https://img.xuanxiao.org/images/institutions/47730/logo.webp" alt="GGSIPU emblem"/></span><span className="univ-brand-copy"><strong>GGSIPU</strong><small>Guru Gobind Singh Indraprastha University</small></span></a><p>A connected academic community.<br/>Dwarka, New Delhi, India.</p><div className="univ-footer-links"><a href="#about">About</a><a href="#academics">Academics</a><a href="#schools">Schools &amp; Centres</a><a href="#notices">Notices</a><a href="https://www.ipu.ac.in/" target="_blank" rel="noreferrer">Official website <ExternalLink size={12}/></a></div></div><div className="univ-footer-bottom"><span>© {new Date().getFullYear()} GGSIPU Digital University Website</span><span>Designed for access, clarity and discovery.</span></div></div></footer>
     </main>
   );
 }
