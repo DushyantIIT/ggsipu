@@ -140,9 +140,21 @@ export function LoginForm({ embedded = false, onClose }: { embedded?: boolean; o
             {mode === "login" && <>
               <label className="auth-role-label">I am signing in as</label>
               <div className="auth-role-options" role="group" aria-label="Choose login role">
-                <button type="button" className={audience === "student" ? "auth-role-option active" : "auth-role-option"} aria-pressed={audience === "student"} onClick={() => setAudience("student")}><GraduationCap size={19}/><span>Student</span></button>
-                <button type="button" className={audience === "faculty" ? "auth-role-option active" : "auth-role-option"} aria-pressed={audience === "faculty"} onClick={() => setAudience("faculty")}><BookOpen size={19}/><span>Faculty</span></button>
-                <button type="button" className={audience === "admin" ? "auth-role-option active" : "auth-role-option"} aria-pressed={audience === "admin"} onClick={() => setAudience("admin")}><Landmark size={19}/><span>Admin</span></button>
+                <button type="button" className={audience === "admin" ? "auth-role-option active" : "auth-role-option"} aria-pressed={audience === "admin"} onClick={() => setAudience("admin")}>
+                  <span className="auth-role-icon"><Landmark size={20}/></span>
+                  <span className="auth-role-content"><strong>Administrator Login</strong><small>Department administration and university-wide portal management.</small></span>
+                  <ArrowRight className="auth-role-arrow" size={17}/>
+                </button>
+                <button type="button" className={audience === "faculty" ? "auth-role-option active" : "auth-role-option"} aria-pressed={audience === "faculty"} onClick={() => setAudience("faculty")}>
+                  <span className="auth-role-icon"><BookOpen size={20}/></span>
+                  <span className="auth-role-content"><strong>Faculty Login</strong><small>Classes, attendance management, course materials and academic tools.</small></span>
+                  <ArrowRight className="auth-role-arrow" size={17}/>
+                </button>
+                <button type="button" className={audience === "student" ? "auth-role-option active" : "auth-role-option"} aria-pressed={audience === "student"} onClick={() => setAudience("student")}>
+                  <span className="auth-role-icon"><GraduationCap size={20}/></span>
+                  <span className="auth-role-content"><strong>Student Login</strong><small>Attendance, timetable, results, assignments and learning resources.</small></span>
+                  <ArrowRight className="auth-role-arrow" size={17}/>
+                </button>
               </div>
             </>}
             {(mode === "login" || mode === "register") && <>
