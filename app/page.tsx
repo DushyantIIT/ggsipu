@@ -79,7 +79,7 @@ export default function Home() {
           <nav className={mobileOpen ? "univ-nav-links is-open" : "univ-nav-links"} aria-label="Main navigation">
             <a href="#about" onClick={()=>setMobileOpen(false)}>About</a>
             <a href="#academics" onClick={()=>setMobileOpen(false)}>Academics</a>
-            <a href="#schools" onClick={()=>setMobileOpen(false)}>Schools &amp; Centres</a>
+            <a href="/schools-centres" onClick={()=>setMobileOpen(false)}>Schools &amp; Centres</a>
             <a href="#admissions" onClick={()=>setMobileOpen(false)}>Admissions</a>
             <a href="#notices" onClick={()=>setMobileOpen(false)}>Notices</a>
           </nav>
@@ -125,7 +125,7 @@ export default function Home() {
         <div className="univ-container">
           <div className="univ-section-head"><div><span className="univ-kicker">LEARNING &amp; DISCOVERY</span><h2>Academic life at <em>IPU.</em></h2></div><p>Explore the academic pathways, disciplines and opportunities that make up the university.</p></div>
           <div className="univ-academic-grid">
-            <article className="univ-academic-card univ-academic-dark"><span>01 / PROGRAMMES</span><BookOpen size={25}/><h3>Study across disciplines</h3><p>Discover undergraduate, postgraduate and doctoral learning opportunities across a broad range of fields.</p><a href="#schools">Explore schools <ArrowUpRight size={16}/></a></article>
+            <article className="univ-academic-card univ-academic-dark"><span>01 / PROGRAMMES</span><BookOpen size={25}/><h3>Study across disciplines</h3><p>Discover undergraduate, postgraduate and doctoral learning opportunities across a broad range of fields.</p><a href="/schools-centres">Explore schools <ArrowUpRight size={16}/></a></article>
             <article className="univ-academic-card univ-academic-sand" id="admissions"><span>02 / ADMISSIONS</span><GraduationCap size={25}/><h3>Begin your journey</h3><p>Find admission-related information, programme pathways and important university announcements.</p><a href="#notices">View university updates <ArrowUpRight size={16}/></a></article>
             <article className="univ-academic-card univ-academic-blue"><span>03 / RESEARCH</span><Sparkles size={25}/><h3>Ideas into impact</h3><p>Engage with research, innovation and interdisciplinary work addressing real-world challenges.</p><a href="#contact">Connect with GGSIPU <ArrowUpRight size={16}/></a></article>
           </div>
@@ -156,7 +156,7 @@ export default function Home() {
 
       <section className="univ-contact-band" id="contact"><div className="univ-container univ-contact-inner"><div><span className="univ-kicker">STAY CONNECTED</span><h2>Be part of the <em>GGSIPU community.</em></h2><p>For university information, academic enquiries and general assistance, connect with the university.</p></div><a href="https://www.ipu.ac.in/" target="_blank" rel="noreferrer" className="univ-button-primary">Official university website <ExternalLink size={16}/></a></div></section>
 
-      <footer className="univ-footer"><div className="univ-container"><div className="univ-footer-main"><a className="univ-brand univ-footer-brand" href="#"><span className="univ-seal"><img src="https://img.xuanxiao.org/images/institutions/47730/logo.webp" alt="GGSIPU emblem"/></span><span className="univ-brand-copy"><strong>GGSIPU</strong><small>Guru Gobind Singh Indraprastha University</small></span></a><p>A connected academic community.<br/>Dwarka, New Delhi, India.</p><div className="univ-footer-links"><a href="#about">About</a><a href="#academics">Academics</a><a href="#schools">Schools &amp; Centres</a><a href="#notices">Notices</a><a href="https://www.ipu.ac.in/" target="_blank" rel="noreferrer">Official website <ExternalLink size={12}/></a></div></div><div className="univ-footer-bottom"><span>© {new Date().getFullYear()} GGSIPU Digital University Website</span><span>Designed for access, clarity and discovery.</span></div></div></footer>
+      <footer className="univ-footer"><div className="univ-container"><div className="univ-footer-main"><a className="univ-brand univ-footer-brand" href="#"><span className="univ-seal"><img src="https://img.xuanxiao.org/images/institutions/47730/logo.webp" alt="GGSIPU emblem"/></span><span className="univ-brand-copy"><strong>GGSIPU</strong><small>Guru Gobind Singh Indraprastha University</small></span></a><p>A connected academic community.<br/>Dwarka, New Delhi, India.</p><div className="univ-footer-links"><a href="#about">About</a><a href="#academics">Academics</a><a href="/schools-centres">Schools &amp; Centres</a><a href="#notices">Notices</a><a href="https://www.ipu.ac.in/" target="_blank" rel="noreferrer">Official website <ExternalLink size={12}/></a></div></div><div className="univ-footer-bottom"><span>© {new Date().getFullYear()} GGSIPU Digital University Website</span><span>Designed for access, clarity and discovery.</span></div></div></footer>
     </main>
   );
 }
