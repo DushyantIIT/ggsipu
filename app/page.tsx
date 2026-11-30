@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 
 const quickLinks = [
-  { icon: GraduationCap, title: "Student Portal", detail: "Classes, attendance, results and more", href: "/login/student" },
+  { icon: GraduationCap, title: "Student Portal", detail: "Classes, attendance, results and more", href: "/login" },
   { icon: BookOpen, title: "Academics", detail: "Programmes, syllabus and examinations", href: "#academics" },
   { icon: CalendarDays, title: "Admissions", detail: "Explore admission information", href: "#admissions" },
   { icon: Building2, title: "University Schools", detail: "Discover schools and institutes", href: "#schools" }
