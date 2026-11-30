@@ -724,3 +724,69 @@ body { overscroll-behavior-y: contain; }
   .auth-role-option {min-height:66px;font-size:9px}
   .auth-card {padding:23px 18px}
 }
+
+
+/* Structured role selection cards */
+.auth-role-options {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+  margin:4px 0 15px;
+}
+.auth-card .auth-role-option {
+  width:100%;
+  min-height:82px;
+  display:grid;
+  grid-template-columns:42px minmax(0,1fr) 18px;
+  align-items:center;
+  gap:13px;
+  padding:13px 15px;
+  text-align:left;
+  border:1px solid #e1e7ed;
+  border-radius:12px;
+  background:#fff;
+  color:#20364f;
+}
+.auth-card .auth-role-option:hover {
+  border-color:#c7ad88;
+  background:#fcfaf7;
+  transform:translateY(-1px);
+}
+.auth-card .auth-role-option.active {
+  border-color:#b58c59;
+  background:#f8f4ed;
+  box-shadow:inset 0 0 0 1px rgba(181,140,89,.14);
+}
+.auth-role-icon {
+  width:40px;height:40px;
+  display:grid;place-items:center;
+  border-radius:10px;
+  background:#f1f4f7;
+  color:#6b7e91;
+}
+.auth-role-option.active .auth-role-icon {
+  background:#eee2d0;
+  color:#956d3e;
+}
+.auth-role-content {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.auth-card .auth-role-content strong {
+  color:#20364f;
+  font-size:11px;
+  line-height:1.35;
+}
+.auth-card .auth-role-content small {
+  color:#778596;
+  font-size:9px;
+  font-weight:400;
+  line-height:1.55;
+}
+.auth-role-arrow {color:#a18a6b;justify-self:end}
+@media(max-width:380px) {
+  .auth-card .auth-role-option {grid-template-columns:36px minmax(0,1fr) 16px;padding:11px;gap:10px}
+  .auth-role-icon {width:36px;height:36px}
+}
