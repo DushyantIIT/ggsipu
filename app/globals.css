@@ -933,3 +933,34 @@ body { overscroll-behavior-y: contain; }
 @media(max-width:900px){.univ-nav-links{gap:14px}.univ-nav-links a{font-size:10px}.univ-header-cta{display:none}.univ-hero-grid{gap:30px}.univ-about-grid{gap:55px}.univ-news-layout{gap:45px}}
 @media(max-width:700px){.univ-container{width:calc(100% - 36px)}.univ-topline-inner{height:auto;min-height:34px;padding:8px 0}.univ-topline-inner>span{font-size:7px}.univ-topline-inner div{gap:10px}.univ-topline-inner div span{display:none}.univ-topline-inner div a{font-size:8px}.univ-header{height:72px}.univ-seal{width:41px;height:41px}.univ-brand-copy strong{font-size:17px}.univ-brand-copy small{font-size:8px}.univ-mobile-toggle{display:grid;place-items:center}.univ-nav-links{display:none;position:absolute;top:71px;left:0;right:0;padding:16px 20px 22px;background:#fff;border-bottom:1px solid #e8e6e0;box-shadow:0 15px 25px rgba(20,40,60,.1);align-items:stretch;gap:0}.univ-nav-links.is-open{display:flex;flex-direction:column}.univ-nav-links a{padding:13px 3px;border-bottom:1px solid #f0eee9;font-size:12px}.univ-hero{min-height:0}.univ-hero-grid{grid-template-columns:1fr;min-height:0;padding:65px 0 80px;gap:24px}.univ-hero h1{font-size:clamp(52px,14vw,72px)}.univ-hero-copy>p{font-size:11px}.univ-hero-art{min-height:320px}.univ-art-frame{height:290px;width:min(100%,380px)}.univ-art-building{transform:translateX(-50%) scale(.8);transform-origin:bottom center}.univ-art-sun{width:155px;height:155px}.univ-hero-bottom{width:calc(100% - 36px);bottom:15px}.univ-quick-section,.univ-about-section,.univ-academic-section,.univ-schools-section,.univ-news-section{padding:68px 0}.univ-quick-grid{grid-template-columns:repeat(2,1fr);gap:9px;margin-top:26px}.univ-quick-card{min-height:170px;padding:15px}.univ-quick-icon{width:37px;height:37px;margin-bottom:14px}.univ-quick-card strong{font-size:11px}.univ-quick-card small{font-size:8px}.univ-about-grid,.univ-news-layout{grid-template-columns:1fr;gap:25px}.univ-about-heading{min-height:160px}.univ-about-mark{font-size:110px;bottom:-18px}.univ-about-copy .univ-lead{font-size:18px}.univ-section-head{display:block;margin-bottom:25px}.univ-section-head>p{margin-top:14px}.univ-academic-grid{grid-template-columns:1fr}.univ-academic-card{min-height:240px}.univ-school-row{grid-template-columns:28px minmax(0,1fr) 16px;gap:10px;padding:15px 2px}.univ-school-row small{display:none}.univ-school-row strong{font-size:10px}.univ-school-row svg{width:15px}.univ-contact-inner{align-items:flex-start;flex-direction:column}.univ-contact-band{padding:48px 0}.univ-footer-main{grid-template-columns:1fr;gap:18px}.univ-footer-links{justify-content:flex-start}.univ-footer-bottom{flex-direction:column;gap:8px}.univ-event-item{grid-template-columns:75px minmax(0,1fr) 16px}}
 @media(max-width:380px){.univ-topline-inner>span{max-width:180px;line-height:1.4}.univ-quick-grid{grid-template-columns:1fr}.univ-quick-card{min-height:145px}.univ-hero-actions{gap:14px;flex-wrap:wrap}}
+
+/* Consistent multi-page university section layouts */
+.univ-inner-hero{background:#10233f;color:#fff;padding:48px 0 0;position:relative;overflow:hidden}
+.univ-inner-hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(255,255,255,.1);border-radius:50%;right:-80px;top:-230px;box-shadow:0 0 0 60px rgba(255,255,255,.025),0 0 0 120px rgba(255,255,255,.02)}
+.univ-breadcrumb{display:flex;gap:10px;align-items:center;font-size:11px;color:#aebccc;margin-bottom:48px;position:relative;z-index:1}
+.univ-inner-hero .univ-kicker{color:#d7b982;position:relative;z-index:1}
+.univ-inner-hero h1{font-size:clamp(48px,7vw,82px);line-height:1.02;letter-spacing:-.05em;margin:22px 0;color:#fff;position:relative;z-index:1}
+.univ-inner-hero h1 em{color:#d5b47f;font-family:'Playfair Display',serif;font-weight:500}
+.univ-inner-hero>div>p{max-width:620px;color:#c4cfdd;font-size:15px;line-height:1.85;position:relative;z-index:1}
+.univ-inner-meta{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.16);margin-top:58px;padding:17px 0;color:#9eafc2;font-size:9px;letter-spacing:.16em;position:relative;z-index:1}
+.univ-inner-content{padding:88px 0 100px;background:#fbfaf7}
+.univ-inner-heading{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:42px}
+.univ-inner-heading h2{font-size:clamp(34px,4vw,48px);line-height:1.15;color:#10233f;margin:18px 0 0}
+.univ-inner-heading h2 em{color:#a77d48}
+.univ-inner-heading>p{max-width:390px;color:#758092;font-size:13px;line-height:1.85;margin:0 0 4px}
+.univ-inner-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.univ-inner-card{background:#fff;border:1px solid #e9e6df;padding:28px;min-width:0;transition:.2s}
+.univ-inner-card:hover{border-color:#d3bd9b;transform:translateY(-3px);box-shadow:0 14px 34px rgba(20,35,55,.06)}
+.univ-inner-index{font-size:9px;letter-spacing:.16em;color:#a47e4b}
+.univ-inner-card-icon{width:46px;height:46px;background:#f5f0e7;color:#9b7744;display:grid;place-items:center;margin:28px 0 20px}
+.univ-inner-card h3{font-family:'Playfair Display',serif;font-weight:500;font-size:24px;color:#172944;margin:0 0 10px}
+.univ-inner-card>p{font-size:11px;line-height:1.8;color:#7a8492;min-height:60px;margin:0 0 20px}
+.univ-inner-card ul{list-style:none;padding:0;margin:0;border-top:1px solid #eeece6}
+.univ-inner-card li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #eeece6;color:#435168;font-size:11px}
+.univ-inner-card li svg{color:#a47e4b;flex-shrink:0}
+.univ-inner-cta{padding:62px 0;background:#f0ece3}
+.univ-inner-cta>.univ-container{display:flex;align-items:center;justify-content:space-between;gap:28px}
+.univ-inner-cta h2{font-size:clamp(28px,3.4vw,40px);margin:14px 0;color:#142944}
+.univ-inner-cta p{font-size:12px;color:#778292;line-height:1.7;margin:0}
+@media(max-width:900px){.univ-inner-grid{grid-template-columns:1fr 1fr}.univ-nav-links{gap:13px}.univ-nav-links a{font-size:10px}}
+@media(max-width:760px){.univ-inner-hero{padding-top:28px}.univ-breadcrumb{margin-bottom:36px}.univ-inner-hero h1{font-size:54px}.univ-inner-meta{margin-top:42px}.univ-inner-content{padding:64px 0}.univ-inner-heading{display:block}.univ-inner-heading>p{margin-top:20px}.univ-inner-grid{grid-template-columns:1fr}.univ-inner-card>p{min-height:0}.univ-inner-cta>.univ-container{align-items:flex-start;flex-direction:column}.univ-footer-links{flex-wrap:wrap}}
