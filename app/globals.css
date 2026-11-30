@@ -790,3 +790,146 @@ body { overscroll-behavior-y: contain; }
   .auth-card .auth-role-option {grid-template-columns:36px minmax(0,1fr) 16px;padding:11px;gap:10px}
   .auth-role-icon {width:36px;height:36px}
 }
+
+
+/* GGSIPU public university website redesign */
+.university-site{--u-navy:#102943;--u-ink:#182c40;--u-muted:#69798a;--u-gold:#bd9864;--u-paper:#f5f3ee;--u-line:#e6e3dc;color:var(--u-ink);background:#fff;font-family:'DM Sans',Arial,sans-serif;overflow:hidden}
+.univ-container{width:min(1160px,calc(100% - 56px));margin:0 auto}
+.univ-topline{background:#0b1d30;color:#c7d1dc;font-size:9px;letter-spacing:.12em}
+.univ-topline-inner{height:34px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.univ-topline-inner div{display:flex;gap:24px;letter-spacing:.02em;text-transform:none}
+.univ-topline a:hover{color:#fff}
+.univ-header{height:86px;background:#fff;border-bottom:1px solid #edf0f2;position:relative;z-index:20}
+.univ-nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.univ-brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.univ-seal{width:48px;height:48px;padding:4px;border:1px solid #dfd2bd;border-radius:50%;display:grid;place-items:center;background:#fff}
+.univ-seal img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+.univ-brand-copy strong{display:block;font-size:20px;letter-spacing:.13em;color:#142c46}
+.univ-brand-copy small{display:block;margin-top:3px;font-size:9px;color:#778493}
+.univ-nav-links{display:flex;align-items:center;gap:25px}
+.univ-nav-links a{font-size:11px;color:#536276;transition:color .2s}
+.univ-nav-links a:hover{color:#a17b4e}
+.univ-header-cta{display:flex;align-items:center;gap:8px;padding:12px 15px;background:#142f4b;color:#fff;font-size:10px;font-weight:700}
+.univ-header-cta:hover{background:#254b6d}
+.univ-mobile-toggle{display:none;border:0;background:transparent;color:#18334e}
+.univ-hero{position:relative;min-height:630px;background:linear-gradient(115deg,#102943 0%,#163a59 58%,#1e4a69 100%);color:#fff;overflow:hidden}
+.univ-hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(90deg,black,transparent 90%)}
+.univ-hero-orb{position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;pointer-events:none}
+.univ-hero-orb-one{width:650px;height:650px;right:-100px;top:-180px;box-shadow:0 0 0 55px rgba(255,255,255,.025),0 0 0 110px rgba(255,255,255,.02)}
+.univ-hero-orb-two{width:320px;height:320px;right:7%;bottom:-190px}
+.univ-hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr .9fr;gap:70px;align-items:center;min-height:630px;padding:70px 0}
+.univ-eyebrow,.univ-kicker{font-size:9px;letter-spacing:.2em;font-weight:700}
+.univ-eyebrow{display:flex;align-items:center;gap:10px;color:#d7bd96}
+.univ-eyebrow span{width:7px;height:7px;border-radius:50%;background:#d2ad78;box-shadow:0 0 0 5px rgba(210,173,120,.14)}
+.univ-hero h1{margin:27px 0 20px;font-size:clamp(56px,6.8vw,86px);line-height:.99;letter-spacing:-.065em;font-weight:600}
+.univ-hero h1 em,.univ-section-intro h2 em,.univ-about-heading h2 em,.univ-section-head h2 em,.univ-news-heading h2 em,.univ-contact-inner h2 em{font-family:'Playfair Display',Georgia,serif;font-weight:500;color:#d7b986}
+.univ-hero-copy>p{max-width:470px;color:#c5d0db;font-size:13px;line-height:1.9}
+.univ-hero-actions{display:flex;align-items:center;gap:24px;margin-top:30px}
+.univ-button-primary{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:15px 19px;background:#e7d4b5;color:#172f49;font-size:10px;font-weight:700;transition:transform .2s,background .2s}
+.univ-button-primary:hover{transform:translateY(-2px);background:#f2e6d2}
+.univ-button-quiet{display:flex;align-items:center;gap:8px;color:#dce5ed;font-size:10px}
+.univ-button-quiet:hover{color:#e7c99c}
+.univ-hero-caption{display:flex;align-items:center;gap:8px;margin-top:48px;color:#aebdcc;font-size:9px}
+.univ-hero-caption svg{color:#d9bd91}
+.univ-hero-art{position:relative;min-height:440px;display:flex;align-items:center;justify-content:center}
+.univ-art-frame{position:relative;width:min(100%,430px);height:390px;overflow:hidden;border:1px solid rgba(255,255,255,.22);background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.025));box-shadow:0 30px 70px rgba(0,0,0,.18)}
+.univ-art-sun{position:absolute;width:210px;height:210px;right:55px;top:34px;border-radius:50%;background:linear-gradient(145deg,#e7d1ac,#b88f5c);opacity:.92}
+.univ-art-building{position:absolute;bottom:74px;left:50%;transform:translateX(-50%);width:78%;height:190px}
+.univ-building-roof{position:absolute;top:0;left:-5%;width:110%;height:35px;background:#e9dfcc;clip-path:polygon(5% 100%,50% 0,95% 100%)}
+.univ-building-top{position:absolute;top:31px;left:8%;width:84%;height:53px;background:#d6c5a8;display:flex;justify-content:space-around;align-items:center;padding:0 10px}
+.univ-building-top i{width:13px;height:33px;background:#34536c;border:3px solid #b49a74}
+.univ-building-base{position:absolute;top:84px;left:0;width:100%;height:85px;background:#d8c9b0;display:flex;align-items:center;justify-content:space-evenly;padding:0 12px}
+.univ-building-base i{width:21px;height:51px;background:#25455e;border:4px solid #b59d7c}
+.univ-building-steps{position:absolute;bottom:0;left:-5%;width:110%;height:20px;background:#ad9b80;clip-path:polygon(5% 100%,10% 0,90% 0,95% 100%)}
+.univ-art-ground{position:absolute;bottom:0;left:0;width:100%;height:74px;background:linear-gradient(0deg,rgba(8,25,42,.75),rgba(8,25,42,0))}
+.univ-art-label{position:absolute;left:20px;bottom:19px;display:grid;gap:5px}
+.univ-art-label span{font-size:8px;letter-spacing:.18em;color:#d9bd91}
+.univ-art-label strong{font-family:'Playfair Display',Georgia,serif;font-size:16px;font-weight:500}
+.univ-art-stamp{position:absolute;right:-7px;top:32px;padding:13px 17px;background:#f0e4d1;color:#17334f;font-size:11px;font-weight:800;letter-spacing:.13em;line-height:1.5;transform:rotate(5deg);box-shadow:0 8px 20px rgba(0,0,0,.16)}
+.univ-art-stamp small{font-size:7px;letter-spacing:.2em}
+.univ-hero-bottom{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:min(1160px,calc(100% - 56px));display:flex;justify-content:space-between;color:#91a5b8;font-size:8px;letter-spacing:.2em}
+.univ-hero-bottom span:last-child{display:flex;align-items:center;gap:8px}
+.univ-quick-section{padding:92px 0 100px;background:#faf9f6}
+.univ-kicker{color:#a47e4b}
+.univ-section-intro h2,.univ-about-heading h2,.univ-section-head h2,.univ-news-heading h2{margin:15px 0 0;font-size:clamp(30px,4vw,43px);line-height:1.15;letter-spacing:-.045em;color:#1a3048}
+.univ-section-intro h2 em,.univ-about-heading h2 em,.univ-section-head h2 em,.univ-news-heading h2 em{color:#a98251}
+.univ-quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:38px}
+.univ-quick-card{position:relative;min-height:190px;padding:20px;background:#fff;border:1px solid #e9e6df;display:flex;flex-direction:column;align-items:flex-start;transition:transform .2s,border-color .2s,box-shadow .2s}
+.univ-quick-card:hover{transform:translateY(-4px);border-color:#cdb48e;box-shadow:0 16px 35px rgba(24,44,64,.07)}
+.univ-quick-number{position:absolute;right:17px;top:17px;color:#b5bdc5;font-size:9px;letter-spacing:.1em}
+.univ-quick-icon{width:43px;height:43px;display:grid;place-items:center;margin-bottom:19px;background:#f4efe6;color:#9a7548}
+.univ-quick-card strong{font-size:13px;color:#1b334d}
+.univ-quick-card small{max-width:190px;margin-top:7px;color:#7b8794;font-size:9px;line-height:1.6}
+.univ-quick-arrow{position:absolute;bottom:18px;right:18px;color:#a78a62}
+.univ-about-section{padding:105px 0;background:#fff}
+.univ-about-grid{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}
+.univ-about-heading{position:relative;min-height:230px}
+.univ-about-mark{position:absolute;right:4px;bottom:-36px;color:#f3f1ec;font-size:150px;line-height:1;font-weight:800;letter-spacing:-.1em;z-index:0;pointer-events:none}
+.univ-about-heading>*:not(.univ-about-mark){position:relative;z-index:1}
+.univ-about-copy{max-width:500px}
+.univ-about-copy p{font-size:12px;line-height:1.95;color:#748191}
+.univ-about-copy .univ-lead{font-family:'Playfair Display',Georgia,serif;font-size:20px;line-height:1.55;color:#243b53}
+.univ-text-link{display:inline-flex;align-items:center;gap:10px;margin-top:18px;color:#986f40;font-size:10px;font-weight:700}
+.univ-text-link:hover{gap:15px}
+.univ-academic-section{padding:94px 0 105px;background:#f4f2ed}
+.univ-section-head{display:flex;align-items:end;justify-content:space-between;gap:50px;margin-bottom:36px}
+.univ-section-head>p{max-width:350px;margin:0 0 5px;color:#778391;font-size:11px;line-height:1.8}
+.univ-academic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.univ-academic-card{min-height:290px;padding:26px;display:flex;flex-direction:column;align-items:flex-start}
+.univ-academic-card>span{margin-bottom:30px;font-size:8px;letter-spacing:.16em;font-weight:700}
+.univ-academic-card>svg{margin-bottom:17px}
+.univ-academic-card h3{margin:0 0 10px;font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:500}
+.univ-academic-card p{max-width:290px;margin:0;color:inherit;opacity:.75;font-size:10px;line-height:1.8}
+.univ-academic-card a{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:24px;font-size:9px;font-weight:700}
+.univ-academic-dark{background:#142f4b;color:#fff}
+.univ-academic-dark>svg{color:#d7b986}.univ-academic-dark>span{color:#d7b986}
+.univ-academic-sand{background:#e8ddcb;color:#243a51}
+.univ-academic-sand>svg{color:#987449}.univ-academic-sand>span{color:#987449}
+.univ-academic-blue{background:#dbe5eb;color:#1b3a54}
+.univ-academic-blue>svg{color:#52738c}.univ-academic-blue>span{color:#52738c}
+.univ-schools-section{padding:100px 0;background:#fff}
+.univ-school-list{border-top:1px solid var(--u-line)}
+.univ-school-row{display:grid;grid-template-columns:50px minmax(0,1fr) 190px 20px;align-items:center;gap:18px;padding:18px 10px;border-bottom:1px solid var(--u-line);transition:background .18s}
+.univ-school-row:hover{background:#faf8f4}
+.univ-school-row>span{color:#a98251;font-size:9px;letter-spacing:.1em}
+.univ-school-row strong{font-size:12px;font-weight:600;color:#233b54}
+.univ-school-row small{color:#87919d;font-size:9px}
+.univ-school-row svg{color:#a98251}
+.univ-data-note{margin:14px 0 0;color:#9aa2ab;font-size:9px}
+.univ-news-section{padding:100px 0;background:#f7f6f2}
+.univ-news-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:90px}
+.univ-news-heading>p{max-width:300px;margin:18px 0;color:#758291;font-size:11px;line-height:1.9}
+.univ-news-content{display:grid;gap:34px}
+.univ-block-title{display:flex;justify-content:space-between;align-items:center;padding-bottom:13px;border-bottom:1px solid #deddd7}
+.univ-block-title h3{display:flex;align-items:center;gap:9px;margin:0;font-size:13px;color:#203851}
+.univ-block-title h3 svg{color:#a47e4b}
+.univ-block-title>span{font-size:8px;letter-spacing:.15em;color:#9a8668}
+.univ-news-item{padding:17px 0;border-bottom:1px solid #e7e5df}
+.univ-news-item>span{display:block;margin-bottom:7px;color:#a07a4c;font-size:8px;letter-spacing:.1em}
+.univ-news-item strong{display:block;color:#263d54;font-size:12px;line-height:1.5}
+.univ-news-item p{margin:6px 0 0;color:#7a8794;font-size:10px;line-height:1.7}
+.univ-empty{padding:18px 0;color:#8a95a1;font-size:10px}
+.univ-event-item{display:grid;grid-template-columns:95px minmax(0,1fr) 18px;gap:15px;align-items:start;padding:15px 0;border-bottom:1px solid #e7e5df}
+.univ-event-item time{color:#9a7548;font-size:9px;font-weight:700}
+.univ-event-item div{display:grid;gap:5px}
+.univ-event-item strong{color:#263d54;font-size:11px}
+.univ-event-item small{color:#87919d;font-size:9px}
+.univ-event-item p{margin:2px 0 0;color:#7a8794;font-size:9px;line-height:1.6}
+.univ-event-item>svg{color:#a98251}
+.univ-contact-band{padding:68px 0;background:#142f4b;color:#fff}
+.univ-contact-inner{display:flex;align-items:center;justify-content:space-between;gap:40px}
+.univ-contact-inner h2{margin:12px 0;font-size:clamp(26px,3.5vw,38px);letter-spacing:-.04em}
+.univ-contact-inner h2 em{color:#d7b986}
+.univ-contact-inner p{max-width:500px;margin:0;color:#bdc9d5;font-size:10px;line-height:1.8}
+.univ-footer{padding:48px 0 20px;background:#0b1d30;color:#fff}
+.univ-footer-main{display:grid;grid-template-columns:1fr .8fr 1.2fr;align-items:center;gap:30px;padding-bottom:38px}
+.univ-footer-brand .univ-brand-copy strong{color:#fff}
+.univ-footer-brand .univ-brand-copy small{color:#aeb9c5}
+.univ-footer-main>p{color:#9eacba;font-size:9px;line-height:1.8}
+.univ-footer-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px 20px}
+.univ-footer-links a{display:flex;align-items:center;gap:5px;color:#c2ccd6;font-size:9px}
+.univ-footer-links a:hover{color:#e7c99c}
+.univ-footer-bottom{display:flex;justify-content:space-between;gap:20px;padding-top:17px;border-top:1px solid rgba(255,255,255,.12);color:#8494a5;font-size:8px}
+@media(max-width:900px){.univ-nav-links{gap:14px}.univ-nav-links a{font-size:10px}.univ-header-cta{display:none}.univ-hero-grid{gap:30px}.univ-about-grid{gap:55px}.univ-news-layout{gap:45px}}
+@media(max-width:700px){.univ-container{width:calc(100% - 36px)}.univ-topline-inner{height:auto;min-height:34px;padding:8px 0}.univ-topline-inner>span{font-size:7px}.univ-topline-inner div{gap:10px}.univ-topline-inner div span{display:none}.univ-topline-inner div a{font-size:8px}.univ-header{height:72px}.univ-seal{width:41px;height:41px}.univ-brand-copy strong{font-size:17px}.univ-brand-copy small{font-size:8px}.univ-mobile-toggle{display:grid;place-items:center}.univ-nav-links{display:none;position:absolute;top:71px;left:0;right:0;padding:16px 20px 22px;background:#fff;border-bottom:1px solid #e8e6e0;box-shadow:0 15px 25px rgba(20,40,60,.1);align-items:stretch;gap:0}.univ-nav-links.is-open{display:flex;flex-direction:column}.univ-nav-links a{padding:13px 3px;border-bottom:1px solid #f0eee9;font-size:12px}.univ-hero{min-height:0}.univ-hero-grid{grid-template-columns:1fr;min-height:0;padding:65px 0 80px;gap:24px}.univ-hero h1{font-size:clamp(52px,14vw,72px)}.univ-hero-copy>p{font-size:11px}.univ-hero-art{min-height:320px}.univ-art-frame{height:290px;width:min(100%,380px)}.univ-art-building{transform:translateX(-50%) scale(.8);transform-origin:bottom center}.univ-art-sun{width:155px;height:155px}.univ-hero-bottom{width:calc(100% - 36px);bottom:15px}.univ-quick-section,.univ-about-section,.univ-academic-section,.univ-schools-section,.univ-news-section{padding:68px 0}.univ-quick-grid{grid-template-columns:repeat(2,1fr);gap:9px;margin-top:26px}.univ-quick-card{min-height:170px;padding:15px}.univ-quick-icon{width:37px;height:37px;margin-bottom:14px}.univ-quick-card strong{font-size:11px}.univ-quick-card small{font-size:8px}.univ-about-grid,.univ-news-layout{grid-template-columns:1fr;gap:25px}.univ-about-heading{min-height:160px}.univ-about-mark{font-size:110px;bottom:-18px}.univ-about-copy .univ-lead{font-size:18px}.univ-section-head{display:block;margin-bottom:25px}.univ-section-head>p{margin-top:14px}.univ-academic-grid{grid-template-columns:1fr}.univ-academic-card{min-height:240px}.univ-school-row{grid-template-columns:28px minmax(0,1fr) 16px;gap:10px;padding:15px 2px}.univ-school-row small{display:none}.univ-school-row strong{font-size:10px}.univ-school-row svg{width:15px}.univ-contact-inner{align-items:flex-start;flex-direction:column}.univ-contact-band{padding:48px 0}.univ-footer-main{grid-template-columns:1fr;gap:18px}.univ-footer-links{justify-content:flex-start}.univ-footer-bottom{flex-direction:column;gap:8px}.univ-event-item{grid-template-columns:75px minmax(0,1fr) 16px}}
+@media(max-width:380px){.univ-topline-inner>span{max-width:180px;line-height:1.4}.univ-quick-grid{grid-template-columns:1fr}.univ-quick-card{min-height:145px}.univ-hero-actions{gap:14px;flex-wrap:wrap}}
