@@ -6,8 +6,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, ShieldCheck, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
-export function LoginForm({ embedded = false, onClose, audience = "student" }: { embedded?: boolean; onClose?: () => void; audience?: "student" | "faculty" | "admin" }) {
+export function LoginForm({ embedded = false, onClose }: { embedded?: boolean; onClose?: () => void }) {
   const router = useRouter();
+  const [audience, setAudience] = useState<"admin" | "faculty" | "student">("student");
   const search = useSearchParams();
   const [department, setDepartment] = useState("");
   const audienceLabel = audience === "admin" ? "Administrator" : audience === "faculty" ? "Faculty" : "Student";
@@ -108,19 +109,27 @@ export function LoginForm({ embedded = false, onClose, audience = "student" }: {
         {embedded && <button type="button" className="auth-modal-close" onClick={onClose} aria-label="Close login"><X size={20}/></button>}
         <Link href="/login" className="auth-back"><ArrowLeft size={16}/> Back to university home</Link>
         <div className="auth-seal official-auth-seal"><img src="https://img.xuanxiao.org/images/institutions/47730/logo.webp" alt="GGSIPU official university emblem" /></div>
-        <div className="section-kicker">GGSIPU DIGITAL CAMPUS · {audienceLabel.toUpperCase()} PORTAL</div>
-        <h1>{heading}</h1>
+        <div className="section-kicker">GGSIPU DIGITAL CAMPUS</div>
+        <h1>{mode === "login" ? "Login Form" : heading}</h1>
         <p className="auth-copy">
           {mode === "register"
             ? "Create your portal credentials using the university email already registered against your student or staff record."
             : mode === "reset"
               ? "Enter your registered university email and we will send a reset link if the account exists."
-              : "Sign in to your dedicated {audienceLabel.toLowerCase()} portal to access the services assigned to your account."}
+              : "Choose your role and sign in to access the services assigned to your university account."}
         </p>
         {search.get("reason") === "configuration" && <p className="auth-error">Portal configuration is incomplete. Please try again later.</p>}
         {error && <p className="auth-error" role="alert">{error}</p>}
         {message && <p className="auth-success" role="status">{message}</p>}
         <form onSubmit={handleSubmit} className="auth-form">
+          {mode === "login" && <>
+            <label htmlFor="audience">Login as</label>
+            <select id="audience" value={audience} onChange={e => setAudience(e.target.value as "admin" | "faculty" | "student")}>
+              <option value="admin">Admin</option>
+              <option value="faculty">Faculty</option>
+              <option value="student">Student</option>
+            </select>
+          </>}
           {(mode === "login" || mode === "register") && <>
             <label htmlFor="department">School / Centre / Department</label>
             <select id="department" autoComplete="organization" required value={department} onChange={e => setDepartment(e.target.value)}>
