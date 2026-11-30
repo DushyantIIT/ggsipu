@@ -13,10 +13,10 @@ type EventItem = { id:number; name:string; description:string|null; event_date:s
 type Department = { id:number; name:string; short_name:string|null; department_type:string|null };
 
 const quickLinks = [
-  { title:"Admissions", detail:"Programmes, eligibility and admission updates", icon:GraduationCap, href:"#admissions" },
-  { title:"Academics", detail:"Schools, courses and academic resources", icon:BookOpen, href:"#academics" },
-  { title:"Examinations", detail:"Examination notices and student information", icon:CalendarDays, href:"#notices" },
-  { title:"University", detail:"About GGSIPU and its campuses", icon:Landmark, href:"#about" },
+  { title:"Admissions", detail:"Programmes, eligibility and admission updates", icon:GraduationCap, href:"/admissions" },
+  { title:"Academics", detail:"Schools, courses and academic resources", icon:BookOpen, href:"/academics" },
+  { title:"Examinations", detail:"Examination notices and student information", icon:CalendarDays, href:"/examinations" },
+  { title:"University", detail:"About GGSIPU and its campuses", icon:Landmark, href:"/about" },
 ];
 
 const schoolFallback = [
