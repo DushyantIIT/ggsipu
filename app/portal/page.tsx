@@ -9,7 +9,7 @@ export default async function PortalRouter() {
   if (!user) redirect("/");
 
   const { data: profile } = await supabase.from("users")
-    .select("role,is_super_admin,status,is_active")
+    .select("role,is_super_admin,status,is_active,must_change_password")
     .eq("supabase_uid", user.id)
     .maybeSingle();
 
