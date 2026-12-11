@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, BookOpen, Building2, CalendarDays,
   ChevronDown, ExternalLink, GraduationCap, Landmark, Menu, Newspaper, Search,
-  ShieldCheck, Sparkles, X
+  ShieldCheck, Sparkles, X, LockKeyhole, Eye, EyeOff
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -35,6 +35,12 @@ function dateLabel(value:string) {
 
 export default function Home() {
   const [mobileOpen,setMobileOpen] = useState(false);
+  const [loginOpen,setLoginOpen] = useState(false);
+  const [loginRole,setLoginRole] = useState<"Student"|"Faculty"|"Admin">("Student");
+  const [loginId,setLoginId] = useState("");
+  const [loginPassword,setLoginPassword] = useState("");
+  const [showPassword,setShowPassword] = useState(false);
+  const [loginMessage,setLoginMessage] = useState("");
   const [news,setNews] = useState<NewsItem[]>([]);
   const [events,setEvents] = useState<EventItem[]>([]);
   const [departments,setDepartments] = useState<Department[]>([]);
@@ -59,6 +65,15 @@ export default function Home() {
     return () => { active = false; };
   },[]);
 
+
+  useEffect(() => {
+    if (!loginOpen) return;
+    const previous = document.activeElement as HTMLElement | null;
+    const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") setLoginOpen(false); };
+    document.addEventListener("keydown", onKeyDown);
+    document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", onKeyDown); document.body.style.overflow = ""; previous?.focus(); };
+  }, [loginOpen]);
 
   useEffect(() => {
     const targets = document.querySelectorAll<HTMLElement>(
@@ -105,7 +120,7 @@ export default function Home() {
             <a href="#admissions" onClick={()=>setMobileOpen(false)}>Admissions</a>
             <a href="#notices" onClick={()=>setMobileOpen(false)}>Notices</a>
           </nav>
-          <a className="univ-header-cta" href="#notices">University updates <ArrowUpRight size={15}/></a>
+          <button className="univ-header-cta univ-login-trigger" type="button" onClick={()=>{setLoginMessage("");setLoginOpen(true)}}><LockKeyhole size={14}/> Login <ArrowUpRight size={15}/></button>
           <button className="univ-mobile-toggle" onClick={()=>setMobileOpen(!mobileOpen)} aria-label={mobileOpen ? "Close navigation" : "Open navigation"}>{mobileOpen ? <X/> : <Menu/>}</button>
         </div>
       </header>
@@ -177,6 +192,30 @@ export default function Home() {
       </section>
 
       <section className="univ-contact-band" id="contact"><div className="univ-container univ-contact-inner"><div><span className="univ-kicker">STAY CONNECTED</span><h2>Be part of the <em>GGSIPU community.</em></h2><p>For university information, academic enquiries and general assistance, connect with the university.</p></div><a href="https://www.ipu.ac.in/" target="_blank" rel="noreferrer" className="univ-button-primary">Official university website <ExternalLink size={16}/></a></div></section>
+
+      {loginOpen && (
+        <div className="univ-login-backdrop" role="presentation" onMouseDown={(event)=>{if(event.target===event.currentTarget)setLoginOpen(false)}}>
+          <section className="univ-login-modal" role="dialog" aria-modal="true" aria-labelledby="univ-login-title">
+            <button className="univ-login-close" type="button" onClick={()=>setLoginOpen(false)} aria-label="Close login"><X size={19}/></button>
+            <div className="univ-login-brand"><span className="univ-login-seal"><img src="https://img.xuanxiao.org/images/institutions/47730/logo.webp" alt=""/></span><span><strong>GGSIPU</strong><small>UNIVERSITY ACCESS</small></span></div>
+            <span className="univ-login-kicker">WELCOME BACK</span>
+            <h2 id="univ-login-title">Sign in to <em>continue.</em></h2>
+            <p className="univ-login-intro">Choose your access category and enter your university credentials.</p>
+            <div className="univ-login-roles" role="group" aria-label="Login category">
+              {(["Student","Faculty","Admin"] as const).map(role=><button type="button" key={role} className={loginRole===role?"active":""} onClick={()=>{setLoginRole(role);setLoginId("");setLoginMessage("")}}>{role}</button>)}
+            </div>
+            <form className="univ-login-form" onSubmit={(event)=>{event.preventDefault();setLoginMessage("The login interface is ready, but university authentication has not been connected yet. No credentials were submitted.")}}>
+              <label htmlFor="univ-login-id">{loginRole==="Student"?"Enrollment number":"University email"}</label>
+              <input id="univ-login-id" autoComplete={loginRole==="Student"?"username":"email"} inputMode={loginRole==="Student"?"numeric":"email"} type={loginRole==="Student"?"text":"email"} placeholder={loginRole==="Student"?"Enter your enrollment number":"name@ipu.ac.in"} value={loginId} onChange={event=>setLoginId(event.target.value)} required/>
+              <div className="univ-login-password-label"><label htmlFor="univ-login-password">Password</label><button type="button" onClick={()=>setShowPassword(!showPassword)}>{showPassword?<EyeOff size={13}/>:<Eye size={13}/>} {showPassword?"Hide":"Show"}</button></div>
+              <input id="univ-login-password" autoComplete="current-password" type={showPassword?"text":"password"} placeholder="Enter your password" value={loginPassword} onChange={event=>setLoginPassword(event.target.value)} required/>
+              {loginMessage && <p className="univ-login-message" role="status">{loginMessage}</p>}
+              <button className="univ-login-submit" type="submit">Continue securely <ArrowUpRight size={16}/></button>
+            </form>
+            <div className="univ-login-foot"><ShieldCheck size={14}/> Secure university access · GGSIPU</div>
+          </section>
+        </div>
+      )}
 
       <footer className="univ-footer"><div className="univ-container"><div className="univ-footer-main"><a className="univ-brand univ-footer-brand" href="#"><span className="univ-seal"><img src="https://img.xuanxiao.org/images/institutions/47730/logo.webp" alt="GGSIPU emblem"/></span><span className="univ-brand-copy"><strong>GGSIPU</strong><small>Guru Gobind Singh Indraprastha University</small></span></a><p>A connected academic community.<br/>Dwarka, New Delhi, India.</p><div className="univ-footer-links"><a href="#about">About</a><a href="#academics">Academics</a><a href="/schools-centres">Schools &amp; Centres</a><a href="#notices">Notices</a><a href="https://www.ipu.ac.in/" target="_blank" rel="noreferrer">Official website <ExternalLink size={12}/></a></div></div><div className="univ-footer-bottom"><span>© {new Date().getFullYear()} GGSIPU Digital University Website</span><span>Designed for access, clarity and discovery.</span></div></div></footer>
     </main>
