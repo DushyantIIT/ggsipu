@@ -26,7 +26,7 @@ Deno.serve(async req => {
       ]);
       if (templateError) throw templateError;
       if (logError) throw logError;
-      return json({ provider: "Resend", configured: !!Deno.env.get("RESEND_API_KEY"), sender: settings?.sender_email || "", templates: templates || [], logs: logs || [] });
+      return json({ provider: "Mailpit (private test mode)", configured: !!(Deno.env.get("MAIL_GATEWAY_URL") && Deno.env.get("MAIL_GATEWAY_TOKEN")), sender: settings?.sender_email || "no-reply@ggsipu.test", templates: templates || [], logs: logs || [] });
     }
     if (input.action === "save-template") {
       const t = input.template || {};
@@ -49,15 +49,14 @@ Deno.serve(async req => {
     if (input.action === "test-send") {
       const to = String(input.to || "").trim().toLowerCase();
       if (!emailOk(to)) return json({ error: "Enter a valid test recipient address." }, 400);
-      const key = Deno.env.get("RESEND_API_KEY");
-      if (!key) return json({ error: "RESEND_API_KEY is not configured in Supabase Edge Function secrets." }, 503);
-      const { data: sender } = await admin.from("university_email_settings").select("sender_email,reply_to_email,display_name").eq("id", true).maybeSingle();
-      if (!sender?.sender_email) return json({ error: "Configure a sender address in Super Admin → Student email settings." }, 409);
-      const response = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: JSON.stringify({ from: sender.display_name + " <" + sender.sender_email + ">", to: [to], subject: "GGSIPU email service test", text: "This is a test message from the GGSIPU website email service. No action is required.", ...(sender.reply_to_email ? { reply_to: sender.reply_to_email } : {}) }) });
+      const gateway = Deno.env.get("MAIL_GATEWAY_URL");
+      const gatewayToken = Deno.env.get("MAIL_GATEWAY_TOKEN");
+      if (!gateway || !gatewayToken) return json({ error: "Private Mailpit gateway is not configured. Set MAIL_GATEWAY_URL and MAIL_GATEWAY_TOKEN in Supabase Edge Function secrets." }, 503);
+      const response = await fetch(new URL("/send", gateway), { method: "POST", headers: { Authorization: "Bearer " + gatewayToken, "Content-Type": "application/json" }, body: JSON.stringify({ to: [to], subject: "GGSIPU email service test", text: "This is a test message from the GGSIPU website email service. It should appear only in the private Mailpit inbox." }) });
       const result = await response.json();
-      if (!response.ok) return json({ error: result?.message || "Email provider rejected the test message." }, 502);
-      await admin.from("email_provider_events").insert({ event_type: "test.accepted", provider_message_id: result.id || null, recipient_email: to, payload: { actor: authData.user.id } });
-      return json({ ok: true, provider_message_id: result.id || null });
+      if (!response.ok || !result.results?.[0]?.ok) return json({ error: result?.error || result?.results?.[0]?.error || "Private SMTP test failed." }, 502);
+      await admin.from("email_provider_events").insert({ event_type: "mailpit.test.accepted", provider_message_id: result.results[0].message_id || null, recipient_email: to, payload: { actor: authData.user.id, mode: "mailpit" } });
+      return json({ ok: true, provider_message_id: result.results[0].message_id || null, mode: "mailpit" });
     }
     return json({ error: "Unknown action." }, 400);
   } catch (e) {
