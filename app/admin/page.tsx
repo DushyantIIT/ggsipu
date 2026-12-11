@@ -37,9 +37,7 @@ export default async function AdminPage() {
       <div><small>Students</small><strong>{users?.filter((item) => item.role === "student").length ?? 0}</strong></div>
       <div><small>Faculty</small><strong>{users?.filter((item) => item.role === "faculty").length ?? 0}</strong></div>
     </div>
-    {error ? <p className="admin-error">Department accounts could not be loaded. Check your department access.</p> :
-      <UserAccessManager users={users ?? []} currentProfileId={Number(profile.id)} forcedDepartment={profile.department}/>
-      <BulkMailSender />}
+    {error ? <p className="admin-error">Department accounts could not be loaded. Check your department access.</p> : <><UserAccessManager users={users ?? []} currentProfileId={Number(profile.id)} forcedDepartment={profile.department}/><BulkMailSender /></>}
     <footer className="portal-footer">Department administrators can manage only accounts assigned to their own department. University-wide settings are managed by UITS.</footer>
   </main>;
 }
