@@ -973,3 +973,22 @@ body { overscroll-behavior-y: contain; }
 .univ-centres-heading{display:flex;align-items:end;justify-content:space-between;gap:30px;margin:88px 0 32px}.univ-centres-heading h2{font-size:clamp(32px,4vw,46px);line-height:1.15;color:#10233f;margin:16px 0 0}.univ-centres-heading h2 em{color:#a77d48}.univ-centres-heading>p{max-width:380px;color:#758092;font-size:13px;line-height:1.8}
 .univ-centres-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.univ-centre-card{background:#fff;border:1px solid #e9e6df;padding:24px;min-height:170px}.univ-centre-card>span{display:block;color:#a47e4b;font-size:10px;letter-spacing:.14em;margin-bottom:22px}.univ-centre-card>svg{color:#9b7744}.univ-centre-card h3{font-family:'Playfair Display',serif;font-size:18px;font-weight:500;line-height:1.4;color:#172944;margin:14px 0 0}.univ-directory-note{font-size:11px;line-height:1.8;color:#7b8795;margin-top:28px}
 @media(max-width:760px){.univ-directory-toolbar{align-items:flex-start;flex-direction:column}.univ-school-directory{grid-template-columns:1fr}.univ-centres-heading{display:block;margin-top:60px}.univ-centres-heading>p{margin-top:18px}.univ-centres-grid{grid-template-columns:1fr 1fr}}@media(max-width:460px){.univ-centres-grid{grid-template-columns:1fr}}
+
+
+/* Homepage motion: restrained entrance, scroll reveals and ambient movement */
+.univ-site .univ-reveal{opacity:0;transform:translate3d(0,24px,0);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms);will-change:opacity,transform}
+.univ-site .univ-reveal.is-visible{opacity:1;transform:translate3d(0,0,0)}
+.univ-site .univ-hero-copy{animation:univ-hero-enter .9s cubic-bezier(.2,.7,.2,1) both}
+.univ-site .univ-hero-art{animation:univ-hero-enter 1s .12s cubic-bezier(.2,.7,.2,1) both}
+.univ-site .univ-art-frame{animation:univ-art-float 7s ease-in-out 1s infinite}
+.univ-site .univ-art-sun{animation:univ-sun-glow 5s ease-in-out infinite alternate}
+.univ-site .univ-hero-orb{animation:univ-orb-drift 12s ease-in-out infinite alternate}
+.univ-site .univ-hero-orb-two{animation-delay:-5s}
+.univ-site .univ-quick-card,.univ-site .univ-academic-card,.univ-site .univ-directory-card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.univ-site .univ-school-row{transition:background .25s,padding-left .25s}
+.univ-site .univ-school-row:hover{padding-left:18px}
+@keyframes univ-hero-enter{from{opacity:0;transform:translate3d(0,28px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes univ-art-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes univ-sun-glow{from{filter:brightness(.94);transform:scale(.98)}to{filter:brightness(1.08);transform:scale(1.025)}}
+@keyframes univ-orb-drift{from{transform:translate3d(-10px,0,0)}to{transform:translate3d(18px,-16px,0)}}
+@media(prefers-reduced-motion:reduce){.univ-site *, .univ-site *::before,.univ-site *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.univ-site .univ-reveal{opacity:1!important;transform:none!important}}
