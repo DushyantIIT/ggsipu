@@ -4,6 +4,7 @@ import { ArrowLeft, Building2, ShieldCheck, Users, Activity, GraduationCap } fro
 import { createClient } from "@/lib/supabase/server";
 import { UserAccessManager } from "@/app/admin/UserAccessManager";
 import { AdminManager } from "@/app/admin/AdminManager";
+import { EmailSettings } from "./EmailSettings";
 
 export const dynamic = "force-dynamic";
 
@@ -53,6 +54,7 @@ export default async function SuperAdminPage() {
       </div>
     </section>
     <UserAccessManager users={users as any} currentProfileId={Number(profile.id)} allowAdminCreation/>
+    <EmailSettings />
     <AdminManager news={newsResult.data ?? []} events={eventsResult.data ?? []} faculty={facultyResult.data ?? []}/>
     <footer className="portal-footer">UITS Super Admin · All changes are subject to university account permissions and database access policies.</footer>
   </main>;
