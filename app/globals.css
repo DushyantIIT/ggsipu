@@ -1057,3 +1057,25 @@ body { overscroll-behavior-y: contain; }
 .bulk-mail-campaign>button:disabled,.bulk-mail-panel button:disabled{opacity:.55;cursor:not-allowed}
 .bulk-mail-panel .admin-error{display:flex;align-items:center;gap:8px}
 @media(max-width:640px){.email-settings-heading{flex-direction:column}.bulk-mail-preview{align-items:flex-start;flex-direction:column}.bulk-mail-counts{gap:13px;flex-wrap:wrap}.bulk-mail-campaign-head{align-items:flex-start;flex-direction:column}}
+
+
+/* University email centre */
+.email-center-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:20px 0;color:#7b8492;font-size:11px}
+.email-center-stats{margin:16px 0 24px}
+.email-center-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.email-center-card{border:1px solid #e9e6df;background:#fff;padding:22px;margin-top:16px}
+.email-center-card h3{display:flex;align-items:center;gap:9px;color:#172b45;font-size:15px;margin:0 0 10px}
+.email-center-card>p,.email-center-card li{font-size:11px;line-height:1.8;color:#758092}
+.email-center-card ul{padding-left:18px}
+.email-center-hint{font-size:10px;color:#8a93a0}
+.email-template-list{margin-top:20px}
+.email-template-list article{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-top:1px solid #eee}
+.email-template-list article strong,.email-template-list article small{display:block}
+.email-template-list article strong{font-size:12px}
+.email-template-list article small,.email-template-list article p{font-size:10px;color:#7b8492;margin:5px 0}
+.email-template-actions{display:flex;align-items:center;gap:7px}
+.email-log-row{display:grid;grid-template-columns:minmax(0,1.5fr) .6fr minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid #f0efeb;font-size:10px;color:#5f6b7b;overflow-wrap:anywhere}
+.email-log-head{font-weight:700;color:#26364d}
+.email-status-sent{color:#24764e}.email-status-failed{color:#b44c45}
+.email-log-row small{grid-column:1/-1;color:#b44c45}
+@media(max-width:700px){.email-center-grid{grid-template-columns:1fr}.email-log-row{grid-template-columns:1fr .6fr}.email-log-row span:last-of-type{grid-column:1/-1}.email-template-list article{flex-direction:column}.email-center-toolbar{align-items:flex-start;flex-direction:column}}
