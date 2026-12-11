@@ -1028,3 +1028,32 @@ body { overscroll-behavior-y: contain; }
 @keyframes univ-login-rise{from{opacity:0;transform:translateY(15px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:520px){.univ-login-modal{padding:32px 23px 23px}.univ-login-modal h2{font-size:28px}.univ-login-brand{margin-bottom:28px}}
 @media(prefers-reduced-motion:reduce){.univ-login-backdrop,.univ-login-modal{animation:none}}
+
+/* Bulk mail campaign workspace */
+.email-settings-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:24px}
+.email-settings-heading h2{display:flex;align-items:center;gap:10px;font-size:25px;margin:10px 0;color:var(--navy)}
+.email-settings-heading h2 svg{color:#a47e4b}
+.email-settings-heading p{font-size:11px;color:#7b8795;line-height:1.7;margin:0;max-width:620px}
+.bulk-mail-panel{margin-top:22px}
+.bulk-mail-filters select{width:100%;min-width:0;border:1px solid #dfe3e8;padding:12px 13px;font:inherit;font-size:12px;color:var(--ink);background:#fff;outline:none}
+.bulk-mail-filters select:focus{border-color:#a47e4b}
+.bulk-mail-preview{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#f7f8fa;border:1px solid #e9edf1;padding:16px;margin:5px 0 18px}
+.bulk-mail-preview>div{display:flex;align-items:center;gap:12px;color:#9b7744}
+.bulk-mail-preview span{display:grid;gap:3px}
+.bulk-mail-preview strong{font-size:20px;color:#20334d}
+.bulk-mail-preview small{font-size:9px;color:#7b8795}
+.admin-secondary-button{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #dfe4ea;padding:11px 14px;color:#33465f;font-size:10px;font-weight:700}
+.admin-secondary-button:hover{border-color:#b99a6d}
+.bulk-mail-divider{height:1px;background:#edf0f2;margin:6px 0 18px}
+.bulk-mail-campaign{margin-top:24px;padding:20px;background:#f7f8fa;border:1px solid #e7ebef}
+.bulk-mail-campaign-head,.bulk-mail-counts{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bulk-mail-campaign-head strong{font-size:13px;color:#243852}
+.bulk-mail-campaign-head span,.bulk-mail-counts span{font-size:10px;color:#7b8795}
+.bulk-mail-progress{height:7px;background:#e5e9ee;margin:15px 0;overflow:hidden}
+.bulk-mail-progress span{height:100%;display:block;background:#a47e4b;transition:width .2s}
+.bulk-mail-counts{justify-content:flex-start;gap:28px;margin-bottom:17px}
+.bulk-mail-counts strong{color:#263b55;margin-left:4px}
+.bulk-mail-campaign>button,.bulk-mail-panel .admin-form>button{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#142944;color:#fff;border:0;padding:13px 17px;font-size:11px;font-weight:700}
+.bulk-mail-campaign>button:disabled,.bulk-mail-panel button:disabled{opacity:.55;cursor:not-allowed}
+.bulk-mail-panel .admin-error{display:flex;align-items:center;gap:8px}
+@media(max-width:640px){.email-settings-heading{flex-direction:column}.bulk-mail-preview{align-items:flex-start;flex-direction:column}.bulk-mail-counts{gap:13px;flex-wrap:wrap}.bulk-mail-campaign-head{align-items:flex-start;flex-direction:column}}
