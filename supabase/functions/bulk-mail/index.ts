@@ -47,9 +47,9 @@ Deno.serve(async req => {
       const subject = String(input.subject || "").trim();
       const body = String(input.body || "").trim();
       if (!subject || subject.length > 180 || !body || body.length > 20000) return json({ error: "Enter a subject and message within the allowed limits." }, 400);
-      if (!Deno.env.get("RESEND_API_KEY")) return json({ error: "Email delivery is not configured yet. UITS must add the RESEND_API_KEY secret to Supabase Edge Functions." }, 503);
+      if (!Deno.env.get("MAIL_GATEWAY_URL") || !Deno.env.get("MAIL_GATEWAY_TOKEN")) return json({ error: "Private Mailpit gateway is not configured. Set MAIL_GATEWAY_URL and MAIL_GATEWAY_TOKEN in Supabase Edge Function secrets." }, 503);
       const { data: sender } = await admin.from("university_email_settings").select("sender_email,reply_to_email,display_name").eq("id", true).maybeSingle();
-      if (!sender?.sender_email) return json({ error: "UITS must configure a sender email address in Super Admin → Student email settings." }, 409);
+      if (!sender) return json({ error: "Sender settings could not be loaded." }, 500);
       const { data: campaign, error: campaignError } = await admin.from("bulk_mail_campaigns").insert({
         created_by: authData.user.id, subject, body, filters: { ...filters, department: effectiveDepartment }, total_count: count || 0, status: "processing"
       }).select("id,total_count,sent_count,failed_count,next_offset").single();
@@ -64,7 +64,7 @@ Deno.serve(async req => {
       if (!campaign) return json({ error: "Campaign not found or access denied." }, 404);
       if (campaign.status === "completed") return json({ campaign: campaignView(campaign), message: "Campaign is already complete." });
       const { data: sender } = await admin.from("university_email_settings").select("sender_email,reply_to_email,display_name").eq("id", true).maybeSingle();
-      if (!sender?.sender_email) return json({ error: "Configure a verified sender address before continuing." }, 409);
+      if (!sender) return json({ error: "Sender settings could not be loaded." }, 500);
       return await processBatch(admin, campaign, sender, campaign.body, campaign.subject);
     }
     return json({ error: "Unknown action." }, 400);
@@ -98,21 +98,28 @@ async function processBatch(admin: any, campaign: any, sender: any, body: string
   }));
   let sentIds: string[] = [];
   let batchError = "";
-  if (messages.length) {
-    const response = await fetch("https://api.resend.com/emails/batch", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${Deno.env.get("RESEND_API_KEY")}`, "Content-Type": "application/json" },
-      body: JSON.stringify(messages)
-    });
-    const payload = await response.json();
-    if (!response.ok) batchError = String(payload?.message || payload?.name || "Provider rejected this batch.");
-    else sentIds = Array.isArray(payload?.data) ? payload.data.map((item: any) => item.id).filter(Boolean) : [];
-  }
+  const gateway = Deno.env.get("MAIL_GATEWAY_URL");
+  const gatewayToken = Deno.env.get("MAIL_GATEWAY_TOKEN");
+  if (messages.length && gateway && gatewayToken) {
+    try {
+      const response = await fetch(new URL("/send-batch", gateway), {
+        method: "POST",
+        headers: { Authorization: `Bearer ${gatewayToken}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ messages })
+      });
+      const payload = await response.json();
+      if (!response.ok) batchError = String(payload?.error || "Private SMTP gateway rejected this batch.");
+      else {
+        sentIds = (payload.results || []).map((item: any) => item.ok ? item.message_id || "smtp-accepted" : null);
+        if (payload.failed) batchError = "One or more messages were rejected by the private SMTP gateway.";
+      }
+    } catch { batchError = "Could not reach the private SMTP gateway."; }
+  } else if (messages.length) batchError = "Private Mailpit gateway is not configured.";
   const logs = (recipients || []).map((r: any, index: number) => ({
     campaign_id: campaign.id, recipient_email: String(r.email || "").toLowerCase(), recipient_user_id: r.id,
-    status: !batchError && index < sentIds.length ? "sent" : "failed",
-    provider_message_id: !batchError ? (sentIds[index] || null) : null,
-    error_message: !batchError && index < sentIds.length ? null : (batchError || "Invalid email address or provider did not confirm delivery.")
+    status: !batchError && index < sentIds.length && !!sentIds[index] ? "sent" : "failed",
+    provider_message_id: sentIds[index] || null,
+    error_message: !batchError && index < sentIds.length && !!sentIds[index] ? null : (batchError || "Invalid email address or private SMTP gateway did not accept the message.")
   }));
   if (logs.length) {
     const { error: logError } = await admin.from("bulk_mail_recipient_logs").insert(logs);
