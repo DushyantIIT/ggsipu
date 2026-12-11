@@ -59,6 +59,28 @@ export default function Home() {
     return () => { active = false; };
   },[]);
 
+
+  useEffect(() => {
+    const targets = document.querySelectorAll<HTMLElement>(
+      ".univ-hero-copy, .univ-hero-art, .univ-quick-card, .univ-about-heading, .univ-about-copy, .univ-academic-card, .univ-school-row, .univ-news-heading, .univ-news-item, .univ-event-item, .univ-contact-inner > *"
+    );
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    targets.forEach((element, index) => {
+      element.classList.add("univ-reveal");
+      element.style.setProperty("--reveal-delay", `${Math.min(index % 6, 5) * 75}ms`);
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+    targets.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
   const schools = departments.length ? departments : schoolFallback.map((name,index)=>({id:index,name,short_name:null,department_type:"University School"}));
 
   return (
