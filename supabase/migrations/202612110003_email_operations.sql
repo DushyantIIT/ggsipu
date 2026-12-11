@@ -25,3 +25,9 @@ create index if not exists email_provider_events_message_idx on public.email_pro
 create index if not exists email_provider_events_occurred_idx on public.email_provider_events(occurred_at desc);
 alter table public.email_provider_events enable row level security;
 revoke all on public.email_provider_events from anon, authenticated;
+
+-- Expand recipient states so provider webhooks can record delivery outcomes.
+alter table public.bulk_mail_recipient_logs drop constraint if exists bulk_mail_recipient_logs_status_check;
+alter table public.bulk_mail_recipient_logs
+  add constraint bulk_mail_recipient_logs_status_check
+  check (status in ('sent','failed','delivered','bounced','complained'));
