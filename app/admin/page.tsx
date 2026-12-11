@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { UserAccessManager } from "./UserAccessManager";
+import { BulkMailSender } from "./BulkMailSender";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -37,7 +38,8 @@ export default async function AdminPage() {
       <div><small>Faculty</small><strong>{users?.filter((item) => item.role === "faculty").length ?? 0}</strong></div>
     </div>
     {error ? <p className="admin-error">Department accounts could not be loaded. Check your department access.</p> :
-      <UserAccessManager users={users ?? []} currentProfileId={Number(profile.id)} forcedDepartment={profile.department}/>}
+      <UserAccessManager users={users ?? []} currentProfileId={Number(profile.id)} forcedDepartment={profile.department}/>
+      <BulkMailSender />}
     <footer className="portal-footer">Department administrators can manage only accounts assigned to their own department. University-wide settings are managed by UITS.</footer>
   </main>;
 }
