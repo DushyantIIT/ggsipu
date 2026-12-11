@@ -18,23 +18,32 @@ export function UserAccessManager({users,currentProfileId,forcedDepartment,allow
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState("");
   const [error,setError]=useState("");
+  const [issuedCredential,setIssuedCredential]=useState<{email:string;password:string;role:string}|null>(null);
 
   async function createProfile(event:FormEvent<HTMLFormElement>) {
-    event.preventDefault();setBusy(true);setError("");setMessage("");
+    event.preventDefault();setBusy(true);setError("");setMessage("");setIssuedCredential(null);
     const formElement=event.currentTarget;
     const form=new FormData(formElement);
     const value=(key:string)=>String(form.get(key)||"").trim();
     const supabase=createClient();
-    const {error:rpcError}=await supabase.rpc("admin_create_user_profile",{
+    const {data:profileId,error:rpcError}=await supabase.rpc("admin_create_user_profile",{
       p_full_name:value("full_name"),p_email:value("email"),p_role:value("role"),
       p_department:value("department"),p_enrollment_no:value("enrollment_no")||null,
       p_programme:value("programme")||null,p_batch:value("batch")||null,
       p_semester:value("semester")||null,p_section:value("section")||null,
       p_designation:value("designation")||null
     });
+    if(rpcError){setBusy(false);setError(rpcError.message);return;}
+    const {data:provisioned,error:provisionError}=await supabase.functions.invoke("provision-account",{body:{profileId}});
     setBusy(false);
-    if(rpcError){setError(rpcError.message);return;}
-    formElement.reset();setMessage("University profile created as pending. Approve it after verifying the official record.");router.refresh();
+    if(provisionError || !provisioned?.success){
+      setError(provisionError?.message || provisioned?.error || "Profile created, but login provisioning failed. Retry from the account record or contact UITS.");
+      router.refresh();return;
+    }
+    setIssuedCredential({email:value("email"),password:provisioned.temporaryPassword,role:provisioned.role});
+    formElement.reset();
+    setMessage("Profile and login created. Copy the temporary password now; it will not be shown again.");
+    router.refresh();
   }
 
   async function changeAccess(profile:UserProfile,status:"approved"|"rejected"|"pending",active:boolean) {
@@ -51,7 +60,7 @@ export function UserAccessManager({users,currentProfileId,forcedDepartment,allow
   return <section className="account-management">
     <div className="account-heading"><div><span className="section-kicker">IDENTITY & ACCESS</span><h2>University accounts</h2><p>Create student and staff records, then approve portal access after verification.</p></div><div className="account-pending"><strong>{pending}</strong><span>Pending approval</span></div></div>
     {message&&<p className="admin-message" role="status">{message}</p>}{error&&<p className="admin-error" role="alert">{error}</p>}
-    <div className="account-layout">
+    {issuedCredential&&<section className="admin-panel temporary-credential" role="status"><h3>Temporary login credentials</h3><p>{issuedCredential.email} · {issuedCredential.role.toUpperCase()}</p><code>{issuedCredential.password}</code><button type="button" onClick={()=>navigator.clipboard.writeText("Login: "+issuedCredential.email+"\\nTemporary password: "+issuedCredential.password)}>Copy credentials</button><small>Share privately. This password is displayed only once.</small></section>}\n    <div className="account-layout">
       <section className="admin-panel">
         <h3><UserPlus size={18}/> Create university profile</h3>
         <form className="admin-form" onSubmit={createProfile}>
