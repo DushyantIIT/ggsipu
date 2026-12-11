@@ -51,7 +51,7 @@ http.createServer(async (req, res) => {
           ...(typeof item.html === "string" ? { html: item.html } : {}),
           ...(emailOk(item.reply_to) ? { replyTo: item.reply_to } : {})
         });
-        results.push({ ok: true, message_id: sent.messageId, accepted: sent.accepted || [] });
+        results.push({ ok: true, recipient: to[0], message_id: sent.messageId, accepted: sent.accepted || [] });
       } catch (error) {
         results.push({ ok: false, error: error instanceof Error ? error.message.slice(0, 300) : "SMTP send failed." });
       }
