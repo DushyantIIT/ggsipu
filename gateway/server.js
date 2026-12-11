@@ -10,7 +10,7 @@ const smtpPort = Number(process.env.SMTP_PORT || 1025);
 const fromAddress = process.env.MAIL_FROM || "GGSIPU Website <no-reply@ggsipu.test>";
 const transport = nodemailer.createTransport({ host: smtpHost, port: smtpPort, secure: false, connectionTimeout: 5000, greetingTimeout: 5000, socketTimeout: 10000 });
 
-const emailOk = value => typeof value === "string" && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value);
+const emailOk = value => typeof value === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 const sameSecret = candidate => {
   if (!token || !candidate) return false;
   const a = Buffer.from(token), b = Buffer.from(candidate);
@@ -30,7 +30,7 @@ http.createServer(async (req, res) => {
     catch { return respond(res, 503, { ok: false, smtp: "unavailable" }); }
   }
   if (req.method !== "POST" || !["/send", "/send-batch"].includes(req.url)) return respond(res, 404, { error: "Not found" });
-  if (!sameSecret((req.headers.authorization || "").replace(/^Bearer\\s+/i, ""))) return respond(res, 401, { error: "Unauthorized" });
+  if (!sameSecret((req.headers.authorization || "").replace(/^Bearer\s+/i, ""))) return respond(res, 401, { error: "Unauthorized" });
   try {
     const input = await readBody(req);
     const messages = req.url === "/send" ? [input] : input.messages;
