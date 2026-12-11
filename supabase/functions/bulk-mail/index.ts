@@ -100,7 +100,11 @@ async function processBatch(admin: any, campaign: any, sender: any, body: string
   let batchError = "";
   const gateway = Deno.env.get("MAIL_GATEWAY_URL");
   const gatewayToken = Deno.env.get("MAIL_GATEWAY_TOKEN");
-  if (messages.length && gateway && gatewayToken) {
+  if (messages.length && (!gateway || !gatewayToken)) batchError = "Private Mailpit gateway is not configured.";
+  const acceptedByEmail = new Map<string, string>();
+  if (!batchError && gateway && gatewayToken && messages.length) {
+    // The gateway response is ordered exactly like the valid message batch.
+    // Match by recipient to avoid misattributing results when a profile has an invalid email.
     try {
       const response = await fetch(new URL("/send-batch", gateway), {
         method: "POST",
@@ -108,19 +112,23 @@ async function processBatch(admin: any, campaign: any, sender: any, body: string
         body: JSON.stringify({ messages })
       });
       const payload = await response.json();
-      if (!response.ok) batchError = String(payload?.error || "Private SMTP gateway rejected this batch.");
-      else {
-        sentIds = (payload.results || []).map((item: any) => item.ok ? item.message_id || "smtp-accepted" : null);
-        if (payload.failed) batchError = "One or more messages were rejected by the private SMTP gateway.";
+      for (const item of payload.results || []) {
+        if (item.ok && item.recipient && item.message_id) acceptedByEmail.set(String(item.recipient).toLowerCase(), String(item.message_id));
       }
+      if (!response.ok) batchError = String(payload?.error || "Private SMTP gateway rejected this batch.");
     } catch { batchError = "Could not reach the private SMTP gateway."; }
-  } else if (messages.length) batchError = "Private Mailpit gateway is not configured.";
-  const logs = (recipients || []).map((r: any, index: number) => ({
-    campaign_id: campaign.id, recipient_email: String(r.email || "").toLowerCase(), recipient_user_id: r.id,
-    status: !batchError && index < sentIds.length && !!sentIds[index] ? "sent" : "failed",
-    provider_message_id: sentIds[index] || null,
-    error_message: !batchError && index < sentIds.length && !!sentIds[index] ? null : (batchError || "Invalid email address or private SMTP gateway did not accept the message.")
-  }));
+  }
+  const logs = (recipients || []).map((r: any) => {
+    const email = String(r.email || "").toLowerCase();
+    const messageId = acceptedByEmail.get(email) || null;
+    const accepted = !!messageId && !batchError;
+    return {
+      campaign_id: campaign.id, recipient_email: email, recipient_user_id: r.id,
+      status: accepted ? "sent" : "failed",
+      provider_message_id: messageId,
+      error_message: accepted ? null : (batchError || "Invalid email address or private SMTP gateway did not accept the message.")
+    };
+  });
   if (logs.length) {
     const { error: logError } = await admin.from("bulk_mail_recipient_logs").insert(logs);
     if (logError) throw logError;
