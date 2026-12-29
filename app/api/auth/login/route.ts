@@ -28,27 +28,30 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "University authentication is not configured. Contact the system administrator." }, { status: 503 });
   }
 
-  let email = identifier;
-  if (role === "Student") {
-    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-    if (!serviceKey) {
-      return NextResponse.json({ error: "Student sign-in is not configured yet. Contact the system administrator." }, { status: 503 });
-    }
-    const admin = createSupabaseClient(url, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
-    const { data: profile, error } = await admin
-      .from("users")
-      .select("email")
-      .eq("enrollment_no", identifier)
-      .eq("role", "student")
-      .eq("status", "approved")
-      .eq("is_active", true)
-      .maybeSingle();
-    if (error) return NextResponse.json({ error: "Unable to verify the student record right now." }, { status: 503 });
-    if (!profile?.email) return NextResponse.json({ error: "Invalid enrollment number or password." }, { status: 401 });
-    email = profile.email;
-  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier)) {
-    return NextResponse.json({ error: "Enter your university email address." }, { status: 400 });
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!serviceKey) {
+    return NextResponse.json({ error: "Username sign-in is not configured yet. Contact the system administrator." }, { status: 503 });
   }
+
+  const admin = createSupabaseClient(url, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
+  const expectedRole = role === "Student" ? "student" : role === "Faculty" ? "faculty" : "admin";
+  const lookupColumn = role === "Student" ? "enrollment_no" : "username";
+  const { data: profileForLogin, error: lookupError } = await admin
+    .from("users")
+    .select("email")
+    .eq(lookupColumn, identifier)
+    .eq("role", expectedRole)
+    .eq("status", "approved")
+    .eq("is_active", true)
+    .maybeSingle();
+
+  if (lookupError) {
+    return NextResponse.json({ error: "Unable to verify your university account right now." }, { status: 503 });
+  }
+  if (!profileForLogin?.email) {
+    return NextResponse.json({ error: "Invalid username or password." }, { status: 401 });
+  }
+  const email = profileForLogin.email;
 
   const supabase = await createClient();
   const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
@@ -68,7 +71,6 @@ export async function POST(request: Request) {
     .eq("supabase_uid", user.id)
     .maybeSingle();
 
-  const expectedRole = role === "Student" ? "student" : role === "Faculty" ? "faculty" : "admin";
   if (profileError || !profile || profile.role !== expectedRole || profile.status !== "approved" || !profile.is_active) {
     await supabase.auth.signOut();
     return NextResponse.json({ error: "This account is not approved for the selected login category." }, { status: 403 });
