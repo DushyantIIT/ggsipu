@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, BookOpen, Building2, CalendarDays,
   ChevronDown, ExternalLink, GraduationCap, Landmark, Menu, Newspaper, Search,
@@ -34,6 +35,7 @@ function dateLabel(value:string) {
 }
 
 export default function Home() {
+  const router = useRouter();
   const [mobileOpen,setMobileOpen] = useState(false);
   const [loginOpen,setLoginOpen] = useState(false);
   const [loginRole,setLoginRole] = useState<"Student"|"Faculty"|"Admin">("Student");
@@ -41,6 +43,7 @@ export default function Home() {
   const [loginPassword,setLoginPassword] = useState("");
   const [showPassword,setShowPassword] = useState(false);
   const [loginMessage,setLoginMessage] = useState("");
+  const [loginSubmitting,setLoginSubmitting] = useState(false);
   const [news,setNews] = useState<NewsItem[]>([]);
   const [events,setEvents] = useState<EventItem[]>([]);
   const [departments,setDepartments] = useState<Department[]>([]);
@@ -204,13 +207,13 @@ export default function Home() {
             <div className="univ-login-roles" role="group" aria-label="Login category">
               {(["Student","Faculty","Admin"] as const).map(role=><button type="button" key={role} className={loginRole===role?"active":""} onClick={()=>{setLoginRole(role);setLoginId("");setLoginMessage("")}}>{role}</button>)}
             </div>
-            <form className="univ-login-form" onSubmit={(event)=>{event.preventDefault();setLoginMessage("The login interface is ready, but university authentication has not been connected yet. No credentials were submitted.")}}>
+            <form className="univ-login-form" onSubmit={async (event)=>{event.preventDefault();if(loginSubmitting)return;setLoginSubmitting(true);setLoginMessage("");try{const response=await fetch("/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({role:loginRole,identifier:loginId,password:loginPassword})});const result=await response.json();if(!response.ok)throw new Error(result.error||"Sign-in failed. Please try again.");setLoginOpen(false);router.push(result.redirectTo||"/portal");router.refresh();}catch(error){setLoginMessage(error instanceof Error?error.message:"Unable to sign in right now.");}finally{setLoginSubmitting(false);}}}>
               <label htmlFor="univ-login-id">{loginRole==="Student"?"Enrollment number":"University email"}</label>
               <input id="univ-login-id" autoComplete={loginRole==="Student"?"username":"email"} inputMode={loginRole==="Student"?"numeric":"email"} type={loginRole==="Student"?"text":"email"} placeholder={loginRole==="Student"?"Enter your enrollment number":"name@ipu.ac.in"} value={loginId} onChange={event=>setLoginId(event.target.value)} required/>
               <div className="univ-login-password-label"><label htmlFor="univ-login-password">Password</label><button type="button" onClick={()=>setShowPassword(!showPassword)}>{showPassword?<EyeOff size={13}/>:<Eye size={13}/>} {showPassword?"Hide":"Show"}</button></div>
               <input id="univ-login-password" autoComplete="current-password" type={showPassword?"text":"password"} placeholder="Enter your password" value={loginPassword} onChange={event=>setLoginPassword(event.target.value)} required/>
               {loginMessage && <p className="univ-login-message" role="status">{loginMessage}</p>}
-              <button className="univ-login-submit" type="submit">Continue securely <ArrowUpRight size={16}/></button>
+              <button className="univ-login-submit" type="submit" disabled={loginSubmitting}>{loginSubmitting?"Verifying…":"Continue securely"} <ArrowUpRight size={16}/></button>
             </form>
             <div className="univ-login-foot"><ShieldCheck size={14}/> Secure university access · GGSIPU</div>
           </section>
