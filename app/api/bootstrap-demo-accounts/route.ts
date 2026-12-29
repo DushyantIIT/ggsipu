@@ -50,6 +50,7 @@ export async function POST(request: Request) {
     if (listError) return NextResponse.json({ error: "Could not inspect Auth users." }, { status: 502 });
 
     let authUser = listed.users.find((item) => item.email?.toLowerCase() === demo.email);
+    const authWasCreated = !authUser;
     if (!authUser) {
       const { data, error } = await supabase.auth.admin.createUser({
         email: demo.email,
@@ -91,7 +92,7 @@ export async function POST(request: Request) {
     if (write.error) {
       return NextResponse.json({ error: `Profile provisioning failed for ${demo.username}.`, detail: write.error.message }, { status: 502 });
     }
-    (authUser.created_at === authUser.updated_at ? created : unchanged).push(demo.username);
+    (authWasCreated ? created : unchanged).push(demo.username);
   }
 
   return NextResponse.json({
